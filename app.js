@@ -276,7 +276,7 @@ function buildDetail(item,route) {
   const projectIds={macarrisme:"macarrisme-catala",pisa:"pisa-campaign",stills:"city-cafe"};
   const summary=item.scenes ? item.summary : projects.get(projectIds[item.slug]||item.slug)?.description;
   if(summary) {
-    make("p","summary",meta).textContent=summary;
+    setProse(make("p","summary",meta),summary);
   }
   if(item.scrollGallery) {
     buildGallery(item,item.scenes.slice(1).map(scene=>({

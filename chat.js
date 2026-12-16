@@ -118,7 +118,7 @@ import {createChatGallery} from "./chat-gallery.js";
     pending.firstElementChild.textContent=copy.thinking;
   }
   useLanguage(navigator.language.split("-")[0]);
-  log.firstElementChild.textContent=copy.hello;
+  setProse(log.firstElementChild,copy.hello);
   [...starters.children].forEach((el,i)=>{el.textContent=copy.starters[i];});
 
   function language(raw,q) {
@@ -181,7 +181,7 @@ import {createChatGallery} from "./chat-gallery.js";
   function bubble(value,user=false) {
     const p=document.createElement("p");
     p.dir="auto";
-    p.textContent=value;
+    setProse(p,value);
     if(user) p.className="chat-user";
     log.append(p);
     return p;
@@ -247,10 +247,10 @@ import {createChatGallery} from "./chat-gallery.js";
       if(data.intent!=="work" || !data.reply || data.link!=="none" || data.gallery?.length) throw Error();
       if(!controller.signal.aborted && !note.value){
         setNote(callbackDraft(data.reply,turns,channel));
-        status.textContent=mailReady?"":copy.manual;
+        setProse(status,mailReady?"":copy.manual);
       }
     } catch {
-      if(!controller.signal.aborted) status.textContent=copy.briefError+" "+(mailReady?"":copy.manual);
+      if(!controller.signal.aborted) setProse(status,copy.briefError+" "+(mailReady?"":copy.manual));
     } finally {
       if(draftController===controller){
         draftController=undefined;
@@ -269,11 +269,11 @@ import {createChatGallery} from "./chat-gallery.js";
     setNote(message || callbackDraft(reviewedSummary,turns,channel));
     form.hidden=true;
     request.hidden=false;
-    request.querySelector(".request-notice").textContent=copy.notice;
+    setProse(request.querySelector(".request-notice"),copy.notice);
     field.previousElementSibling.textContent=channel==="email"?copy.emailField:channel==="phone"?copy.phoneField:copy.field;
     note.previousElementSibling.textContent=copy.note;
     request.querySelector(".cancel-request").textContent=copy.cancel;
-    status.textContent=mailReady?"":copy.manual;
+    setProse(status,mailReady?"":copy.manual);
     submit.textContent=mailReady?copy.send:copy.draft;
     field.focus({preventScroll:true});
     scrollBottom();
@@ -298,7 +298,7 @@ import {createChatGallery} from "./chat-gallery.js";
     const details=note.value.trim();
     const isEmail=/^[^\s@<>(),;:]+@[^\s@<>(),;:]+\.[^\s@<>(),;:]+$/u.test(contact);
     if((channel==="phone" && isEmail) || !isEmail && !(/^\+?[\d ()-]+$/.test(contact) && /^\d{7,15}$/.test(contact.replace(/\D/g,"")))) {
-      status.textContent=copy.invalid;
+      setProse(status,copy.invalid);
       field.focus();
       return;
     }
@@ -306,7 +306,7 @@ import {createChatGallery} from "./chat-gallery.js";
     if(!mailReady) {
       const body=contactText(contact,details,transcript,shownMedia,document.baseURI);
       location.href=email+"?subject="+encodeURIComponent("Portfolio · Solicitud de contacto")+"&body="+encodeURIComponent(body);
-      status.textContent=copy.manual;
+      setProse(status,copy.manual);
       return;
     }
     accepted=false;
@@ -325,7 +325,7 @@ import {createChatGallery} from "./chat-gallery.js";
       bubble(copy.done);
       closeRequest();
     } catch {
-      status.textContent=copy.error+" ";
+      setProse(status,copy.error+" ");
       link(status,email.slice(7),email);
     } finally {
       sending=false;

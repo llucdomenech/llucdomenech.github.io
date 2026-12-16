@@ -1,5 +1,19 @@
 "use strict";
 
+// Keep the original textContent for the chat transcript and copy/paste.
+// A period within a number, email or URL has no following space.
+function setProse(element,text) {
+  const breaks=/(?:\.[”’"'»)]*[ \t]+|。[」』”）]*[ \t]*)(?=\S)/gu;
+  const nodes=[];
+  let start=0;
+  for(const match of text.matchAll(breaks)){
+    const end=match.index+match[0].length;
+    nodes.push(text.slice(start,end),document.createElement("br"));
+    start=end;
+  }
+  element.replaceChildren(...nodes,text.slice(start));
+}
+
 const categories={
   films:"Films", animation:"Animation", sessions:"Sessions",
   architecture:"Architecture", avatars:"Avatars"

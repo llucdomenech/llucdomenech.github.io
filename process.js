@@ -202,7 +202,7 @@ function createProcess(motion) {
   async function timeline(node,layers){
     const data=await tracks;
     if(!node.isConnected) return;
-    if(!data) {node.textContent="The timeline couldn’t load. Watch the film to see the complete edit.";return;}
+    if(!data) {setProse(node,"The timeline couldn’t load. Watch the film to see the complete edit.");return;}
     const track=data[project.id];
     const stack=make("div","sequence",node);
     if(layers){
@@ -289,7 +289,7 @@ function createProcess(motion) {
     audio.onerror=()=>{
       if(audition?.audio!==audio) return;
       stopSource();setSound(false);
-      boardMedia.querySelector(".source-title").textContent="Audio unavailable. Try again.";
+      setProse(boardMedia.querySelector(".source-title"),"Audio unavailable. Try again.");
     };
     if(!motion.allowed()) byId("motion-toggle").click();
     setSound(true);
@@ -300,7 +300,7 @@ function createProcess(motion) {
     const data=await voiceData;
     if(!node.isConnected) return;
     const title=make("div","source-title",node);
-    if(!data){title.textContent="Audio unavailable. Reload to try again.";voiceData=null;return;}
+    if(!data){setProse(title,"Audio unavailable. Reload to try again.");voiceData=null;return;}
     title.textContent={voice:"Original dialogue",cuts:"10 dialogue cuts",clips:"Voice guides"}[mode];
     make("span","",title).textContent=mode==="clips"?"Generated take ↘":"Play a track ↓";
     const list=make("div","source-list",node);
@@ -311,8 +311,8 @@ function createProcess(motion) {
       btn.setAttribute("aria-label","Play "+label+" — "+caption);
       make("i","",btn).setAttribute("aria-hidden","true");
       const line=make("span","source-info",btn);
-      make("b","",line).textContent=label;
-      make("span","",line).textContent=caption;
+      setProse(make("b","",line),label);
+      setProse(make("span","",line),caption);
       const wave=make("span","source-wave",btn);
       waveform(wave,data[key].bars);
       if(mode!=="cuts") make("span","seconds",btn).textContent=data[key].time.toFixed(1)+"s";
@@ -408,7 +408,7 @@ function createProcess(motion) {
     });
     next.textContent=index===count-1?"Back to start ↑":j===film.steps.length-1?"Next film ↓":"Scroll ↓";
     copy.firstElementChild.textContent=step[1];
-    copy.lastElementChild.textContent=step[2];
+    setProse(copy.lastElementChild,step[2]);
     range=step.slice(3,5);
     if(audition){stopSource();setSound(false);}
     stem?.pause();stem=null;
