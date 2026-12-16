@@ -19,15 +19,21 @@ const categories={
   architecture:"Architecture", avatars:"Avatars"
 };
 
+// Also handle cached copies of the retired page that request the shared script.
+if (document.body.dataset.page==="works") location.replace("index.html");
+
 // Old bookmarks used fragments on the home page.
 function resolveBookmark() {
   if(document.body.dataset.page!=="index") return;
   const route=location.hash.slice(1);
-  const oldPages={work:"works",works:"works",selected:"works",about:"about",orbit:"about"};
+  if (["work","works","selected","stills","edits"].includes(route)) {
+    location.replace("index.html");
+    return;
+  }
+  const oldPages={about:"about",orbit:"about"};
   let destination;
   if(Object.hasOwn(oldPages,route)) destination=oldPages[route]+".html";
   if(Object.hasOwn(categories,route)) destination=route+".html";
-  if(["stills","edits"].includes(route)) destination="works.html?show="+route;
   if(route.startsWith("project/")) destination=projectUrl(route.slice(8));
   if(destination) location.replace(destination);
 }

@@ -11,7 +11,7 @@ function projectFor(slug) {
   return collection.find(item=>item.slug===(aliases[slug]||slug)
     ||item.scenes?.some(scene=>scene.slug===slug));
 }
-const intro=byId("top"), about=byId("about");
+const about=byId("about");
 const detail=byId("project");
 const params=new URLSearchParams(location.search);
 const slug=params.get("id");
@@ -29,17 +29,8 @@ let lastPointer=0;
 function schedule() {
   if(!frame) frame=requestAnimationFrame(render);
 }
-// The narrower home cards have their own vertical crops.
-const openingFocus={
-  "wild-technologic":.20, pisa:.24, [lifestyle.slug]:.29, "the-next-human":.55,
-  bicifocus:.22, podcast:.38, "mountain-films":.58, roadstar:.55,
-  stills:.16, avatar:.23, "wild-in-flow":.52, macarrisme:.37
-};
 const paintMark=createMonogram(document.querySelector(".mark"),schedule);
-const sculpture=(intro||about) && createSculpture(schedule,intro?"llukis":"ornaments");
-const ribbon=intro && createRibbon(collection.map(item=>({
-  ...item,focus:openingFocus[item.slug]??item.focus
-})),schedule,sculpture);
+const sculpture=about && createSculpture(schedule,"ornaments");
 const kinetic=[...document.querySelectorAll(".kinetic")];
 function bow(fraction,curve) {
   const points=[];
@@ -114,12 +105,9 @@ function render(now) {
   scroll+=animate&&Math.abs(lag)<h*1.7?lag*(1-Math.exp(-dt*.16)):lag;
   if(Math.abs(lag)<.25) scroll=window.scrollY;
   const speed=animate?Math.tanh(lag/h*3):0;
-  paintMark(dt,animate,(intro?intro.scrollTop:scroll)/h);
+  paintMark(dt,animate,scroll/h);
   if(detailItem) {
     drawProject(h,speed);
-  } else if(intro) {
-    ribbon.paint(dt,now,animate);
-    if(animate) schedule();
   } else if(about) {
     drawAbout(h,speed);
   } else if(categoryRoot) {
@@ -135,34 +123,9 @@ motion.listen(schedule);
 document.addEventListener("keydown",e=>{
   if(e.defaultPrevented) return;
   if(e.key==="Escape" && detailItem) detail.querySelector(".return-home").click();
-  if(intro && ["ArrowRight","ArrowLeft"].includes(e.key) && byId("menu").inert) {
-    ribbon.step(e.key==="ArrowRight"?1:-1);
-  }
 });
-let hover=null;
 document.addEventListener("pointermove",e=>{
   if(e.pointerType!=="mouse") return;
-  const target=e.target.closest("[data-preview]");
-  const link=target&&!e.buttons?target:null;
-  if(link!==hover) {
-    hover=link;
-    cursor.classList.toggle("over",!!link);
-    cursor.textContent=link?"View project":"";
-    if(link && motion.allowed()) {
-      const label=link.querySelector(".label");
-      if(label) {
-        const word=label.firstChild;
-        const text=collection.find(item=>item.slug===link.dataset.preview).title;
-        const start=performance.now();
-        function reveal(now) {
-          const n=Math.floor((now-start)/22);
-          word.textContent=Array.from(text,(ch,i)=>i<n||ch===" "?ch:String.fromCharCode(65+Math.random()*26)).join("");
-          if(n<text.length) requestAnimationFrame(reveal);
-        }
-        requestAnimationFrame(reveal);
-      }
-    }
-  }
   cursor.style.opacity=e.buttons||e.target.closest(".navigation")?0:1;
   cursor.style.transform="translate3d("+Math.min(e.clientX+13,innerWidth-cursor.offsetWidth-6)+"px,"+(e.clientY+12)+"px,0)";
   lastPointer=performance.now();
@@ -268,8 +231,7 @@ function buildDetail(item,route) {
   make("h1","project-title",heading).textContent=item.title;
   make("small","",heading).textContent=item.category;
   const meta=make("div","project-meta",detail);
-  const home="index.html?show="+encodeURIComponent(item.slug);
-  for(const link of document.querySelectorAll('a[href="index.html"]')) link.href=home;
+  const home="index.html";
   const back=make("a","tag",meta);
   back.href=home;
   back.textContent="Back to Home";
@@ -330,9 +292,6 @@ if(detailItem) {
   location.replace("index.html");
 } else if(categoryRoot) {
   buildCategory(categoryRoot,currentPage);
-} else if(intro && params.has("show")) {
-  const item=projectFor(params.get("show"));
-  if(item) ribbon.restore(item.slug);
 }
 scroll=window.scrollY;
 schedule();
@@ -358,24 +317,6 @@ function titleCard(url,entering) {
     for(const letter of word) make("span","",line).textContent=letter;
   }
   curtain.hidden=false;
-  if(!entering) {
-    const origin=hover?.getBoundingClientRect();
-    if(item && origin && hover.dataset.preview===item.slug) {
-      const end=picture.getBoundingClientRect();
-      const dx=origin.left+origin.width/2-end.left-end.width/2;
-      const dy=origin.top+origin.height/2-end.top-end.height/2;
-      const floating=picture.cloneNode();
-      floating.className="flying-cover";
-      Object.assign(floating.style,{left:end.left+"px",top:end.top+"px",width:end.width+"px",height:end.height+"px"});
-      document.body.append(floating);
-      picture.style.visibility="hidden";
-      floating.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+origin.width/end.width+","+origin.height/end.height+")"},
-        {transform:"none"}],{duration:480,easing:"cubic-bezier(.68,0,.2,1)"}).finished.then(()=>{
-          picture.style.visibility="";
-          floating.remove();
-        });
-    }
-  }
   const start=performance.now();
   const chars=[...label.querySelectorAll(".transition-word span")];
   function flicker(now) {
@@ -390,8 +331,6 @@ function titleCard(url,entering) {
 function clearTransition() {
   curtain.hidden=true;
   curtain.getAnimations({subtree:true}).forEach(animation=>animation.cancel());
-  document.querySelector(".flying-cover")?.remove();
-  curtain.querySelector("img").style.visibility="";
 }
 async function arrive() {
   const label=titleCard(new URL(location.href),true);
@@ -410,7 +349,6 @@ document.addEventListener("click",async event=>{
   event.preventDefault();
   if(!curtain.hidden) return;
   setMenu(false);
-  if(intro && link.dataset.preview) ribbon.remember(link.dataset.preview);
   if(motion.allowed()) {
     cursor.style.opacity=0;
     titleCard(url,false);

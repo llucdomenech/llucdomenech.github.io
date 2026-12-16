@@ -2,9 +2,12 @@
 
 const signature = document.querySelector("#signature");
 const heading = signature.closest("h1");
-const projectsLink = signature.closest("a");
-const previousProject = new URLSearchParams(location.search).get("show");
-if (previousProject) projectsLink.search = new URLSearchParams({show:previousProject});
+const signatureButton = signature.closest("button");
+signatureButton.addEventListener("click",()=>{
+  // The initial click runs the turn and the first reveal in one sequence.
+  if (stage === 0) advance(1);
+  advance(1);
+});
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const films = document.querySelector(".opening-films");
@@ -834,8 +837,8 @@ function paint(now) {
   const {ctx,width,height} = surface(signature,Math.min(2,2000/Math.max(1,signature.clientWidth)));
   const ready = sculpture?.signature(ctx,width,height,0,0,
     reduced.matches ? 0 : now*.00086, x, reduced.matches ? -2 : y+.25, turn);
-  projectsLink.classList.toggle("sculpted",!!ready);
-  projectsLink.style.transform = ready ? "" : `perspective(1000px) rotateX(${-360*turn}deg)`;
+  signatureButton.classList.toggle("sculpted",!!ready);
+  signatureButton.style.transform = ready ? "" : `perspective(1000px) rotateX(${-360*turn}deg)`;
   if (movingPrints || time !== goal || finaleTime !== finaleTarget || (ready && !reduced.matches)) schedule();
 }
 
