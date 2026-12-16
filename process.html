@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="portfolio-static" content="true">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Follow four films from character sheets, product references and location studies to animated shots, sound and the final cut.">
+  <title>Process — Lluc Domenech</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="process.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="selection.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="sculpture.js"></script>
+  <script defer src="process.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="process">
+  <a href="index.html" class="mark" aria-label="Lluc Domenech home">
+    <img alt="" src="assets/ld.svg" width="756" height="400"><canvas aria-hidden="true"></canvas>
+  </a>
+  <main id="process">
+    <div class="studio">
+      <header><h1>Process</h1><nav aria-label="Select film" id="productions"></nav></header>
+      <section id="workspace" aria-label="Production breakdown">
+        <div class="reference">
+          <div id="board"></div>
+          <div id="explanation" aria-live="polite" aria-atomic="true">
+            <h2></h2><p></p>
+          </div>
+        </div>
+        <div class="signal" aria-hidden="true">
+          <svg id="cables"></svg>
+          <svg class="spindle" viewBox="-50 -50 100 100">
+            <circle r="49" fill="var(--yellow)"/>
+            <g stroke="currentColor" stroke-width="8"><path d="M-31 0H31 M0 -31V31 M-22 -22L22 22 M-22 22L22 -22"/></g>
+          </svg>
+        </div>
+        <div class="output">
+          <button type="button" id="preview">
+            <video muted playsinline preload="metadata"></video>
+            <span class="watch">Watch film ↗</span>
+          </button>
+          <div class="timing"><span id="phase"></span><span id="timer"></span></div>
+        </div>
+      </section>
+      <nav id="steps" aria-label="Production stages"></nav>
+      <div class="advance"><button type="button" id="next-stage">Scroll ↓</button></div>
+    </div>
+    <noscript>Enable JavaScript to view the interactive process.</noscript>
+  </main>
+  <dialog id="inspect" aria-label="Full view"><button type="button" autofocus>Close ×</button><div></div></dialog>
+  <script src="layout.js"></script>
+</body>
+</html>
