@@ -33,7 +33,7 @@ function createProcess(motion) {
       ["Edit","Putting it together","I restore the off-camera question, remove music from the second take and cut between Carla and four animated graphics. Her voice ties the shots together.",0,40.25]
     ]}
   ];
-  const root=byId("process"), stage=byId("workspace"), nav=byId("productions"), steps=byId("steps");
+  const root=byId("process"), stage=byId("workspace"), steps=byId("steps");
   const board=byId("board"), copy=byId("explanation"), preview=byId("preview"), video=preview.querySelector("video");
   const dialog=byId("inspect"), viewer=dialog.querySelector("div"), sound=document.querySelector("footer [data-sound]");
   const base="assets/process/", url=name=>base+name+(name.includes(".")?"":".jpg");
@@ -63,16 +63,8 @@ function createProcess(motion) {
     const n=selectors.findIndex(s=>s.hash===location.hash.slice(1));
     if(n>=0) go(n);
   }
-  films.forEach((film,i)=>{
+  films.forEach(film=>{
     const start=selectors.length;
-    film.link=make("a","",nav);
-    film.link.href="#"+film.hash;
-    make("sup","",film.link).textContent=two(i+1);
-    make("span","",film.link).textContent=film.name;
-    film.link.onclick=e=>{
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
-      e.preventDefault(); go(start);
-    };
     film.steps.forEach((_,j)=>selectors.push({film,j,start,hash:film.hash+(j?"-"+(j+1):"")}));
   });
   const next=byId("next-stage");
@@ -400,10 +392,6 @@ function createProcess(motion) {
     const switched=film!==project;
     active=index;project=film;step=film.steps[j];
     if(switched) {
-      for(const f of films) {
-        if(f===film) f.link.setAttribute("aria-current","true");
-        else f.link.removeAttribute("aria-current");
-      }
       steps.replaceChildren();
       steps.style.gridTemplateColumns="repeat("+film.steps.length+",minmax(0,1fr))";
       film.steps.forEach(([label],i)=>{

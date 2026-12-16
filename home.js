@@ -230,27 +230,37 @@ const streamStop = cafeStop + 1160;
 const stops = [0,spin,group,featureStop,photosStop,roadStop,roadFocus,mountainStop,pisaStop,cafeStop,streamStop];
 let stage = 0, time = 0, drawn = -1;
 let small, rise, featureShift, signatureShift, playerShift, roadstarShift, photoTravel, cafeOffsets, driveScale, driveShift;
-let scrollTarget = 0, scrollLimit = 0, streamHeight = 1;
-function measureScenes() {
+let scrollTarget = 0, scrollLimit = 0, streamHeight = 1, streamShift = 0;
+function measureScenes(signatureTop,signatureHeight) {
+  // Reserve a strip for the signature when the two columns become one.
   const width = stream.clientWidth;
+  stream.style.bottom = "";
   streamHeight = stream.clientHeight;
   const narrow = width < streamHeight;
-  const next = [.035,narrow ? .18 : .25];
-  const room = width*(narrow ? .46 : .395);
+  streamShift = narrow ? streamHeight-signatureTop-signatureHeight-10 : 0;
+  if (narrow) {
+    stream.style.bottom = "calc(var(--intro-height) + "+(signatureHeight+20)+"px)";
+    streamHeight = stream.clientHeight;
+  }
+  // Large portraits flank the signature. On phones the clips alternate
+  // down one track so they can be wider than half the screen.
+  const next = [.025,.115];
+  const room = width*(narrow ? .75 : .395);
   for (const scene of scenes) {
     const {card,side,ratio,size,offset,gap} = scene;
-    const maxHeight = streamHeight*(.48 + .18*size);
-    const w = Math.min(maxHeight*ratio,room*(.82+.18*size));
-    const x = width*.025 + (room-w)*offset;
-    scene.top = next[side];
+    const maxHeight = streamHeight*(.825+.10*size);
+    const w = Math.min(maxHeight*ratio,room*(.90+.10*size));
+    const x = width*.025 + (room-w)*(narrow ? .3*offset : .18+.7*offset);
+    const track = narrow ? 0 : side;
+    scene.top = next[track];
     scene.height = w/ratio/streamHeight;
-    next[side] += scene.height + gap;
+    next[track] += scene.height + gap;
     card.style.width = w+"px";
     card.style.height = w/ratio+"px";
     card.style.left = (side ? width-x-w : x)+"px";
   }
-  const last = scenes.slice(-2);
-  scrollLimit = Math.max(...last.map(scene=>scene.top+scene.height))-.9;
+  const last = scenes.slice(narrow ? -1 : -2);
+  scrollLimit = Math.max(...last.map(scene=>scene.top+scene.height))-.975;
   scrollTarget = finaleTarget ? scrollLimit : clamp(scrollTarget,0,scrollLimit);
 }
 // A stack of prints opens around the campaign film. In portrait, fan them
@@ -414,7 +424,7 @@ function measure() {
     y:signatureTop + heading.offsetHeight*small/2 - item.offsetTop - item.offsetHeight/2
   }));
   measurePisa(signatureTop,heading.offsetHeight*small);
-  measureScenes();
+  measureScenes(signatureTop,heading.offsetHeight*small);
   measureClosing(signatureTop,heading.offsetHeight*small);
   zoomable.forEach(frameClip);
   drawn = -1;
@@ -581,6 +591,10 @@ function composePisa() {
   });
 }
 function composeCafe() {
+  if (!finaleTime && time >= cafeStop) {
+    const shift = streamShift*smooth((time-cafeStop)/(streamStop-cafeStop));
+    heading.style.translate = shift ? `0 ${shift}px` : "";
+  }
   const elapsed = time-pisaStop-cafeDelay;
   const exit = smooth((time-cafeStop)/750);
   cafe.inert = time !== cafeStop;
@@ -688,7 +702,7 @@ function composeFinale() {
   roadstar.style.visibility = road > 0 && roadExit < 1 ? "visible" : "hidden";
   roadstarFilm.parentElement.style.transform = roadTilt === 0 ? "none" :
     `translate3d(0,${roadTilt*106}dvh,0) perspective(1200px) rotateX(${-31*roadTilt}deg) scale(${1-.18*Math.abs(roadTilt)})`;
-  let shift = lerp(playerShift*enter,roadstarShift,road);
+  let shift = lerp(lerp(streamShift,playerShift,enter),roadstarShift,road);
   for (const panel of closing) {
     composeClosing(panel);
     shift = lerp(shift,panel.shift,smooth((finaleTime-panel.start)/(panel.stop-panel.start)));
@@ -696,7 +710,7 @@ function composeFinale() {
   const outro = (finaleTime-lifestyle.stop)/(contactStop-lifestyle.stop);
   const grow = smooth((outro-.24)/.64);
   const reveal = smooth((outro-.61)/.39);
-  heading.style.translate = enter ? `0 ${lerp(shift,contactShift,grow)}px` : "";
+  heading.style.translate = enter || streamShift ? `0 ${lerp(shift,contactShift,grow)}px` : "";
   if (enter) heading.style.transform = `translateY(${rise*(1-grow)}px) scale(${lerp(small,1,grow)})`;
   contactLink.inert = finaleTime !== contactStop;
   contactLink.style.visibility = reveal ? "visible" : "hidden";

@@ -2,15 +2,11 @@
   position:sticky;top:0;height:100svh;display:grid;grid-template-rows:15% 68% 7% 10%;
   padding:0 var(--edge);overflow:hidden;background:white;
 }
-.studio header{display:flex;align-items:center;gap:4.7vw;padding-right:9vw}
+.studio header{display:flex;align-items:center;padding-right:9vw}
 .studio h1,#explanation h2{font-stretch:84%;font-weight:690;text-transform:uppercase;line-height:.9;letter-spacing:-.043em}
 .studio h1{font-size:min(8vw,12svh)}
-#productions{display:flex;align-items:center;justify-content:space-between;flex:auto;gap:.45em}
-#productions a,#steps button{display:flex;gap:.4em;align-items:baseline;white-space:nowrap;letter-spacing:-.034em;font-weight:470}
-#productions a{font-size:min(1.48vw,2.9svh);padding:.3em .53em .36em}
+#steps button{display:flex;gap:.4em;align-items:baseline;white-space:nowrap;letter-spacing:-.034em;font-weight:470}
 .studio sup{font-size:.54em;letter-spacing:-.01em;align-self:start;padding-top:.12em;font-variant-numeric:tabular-nums}
-#productions [aria-current],#productions a:hover{background:var(--yellow)}
-#productions a:hover{transform:rotate(-2deg)}
 #workspace{
   position:relative;display:flex;justify-content:space-between;align-items:center;
   width:min(87vw,155svh);margin:auto;height:100%;--lean:0;
@@ -90,18 +86,12 @@ html:has(#inspect[open]){overflow:hidden}
 .channel .wave{height:min(2.4vw,5svh);margin-top:.4em}
 .scrub{accent-color:#080808;width:100%;margin:1vh 0 0;cursor:ew-resize}
 @media (max-width:1000px){
-  .studio header{gap:2vw}
-  #productions a{font-size:1.65vw}
   #explanation p{font-size:clamp(13px,1.65vw,18px)}
   .studio h1{font-size:7vw}
 }
 @media (max-width:760px) and (orientation:portrait){
-  .studio{padding:0 4vw;grid-template-rows:16% 68% 8% 8%}
-  .studio header{align-items:flex-start;justify-content:center;flex-direction:column;gap:1.65svh;padding:0}
+  .studio{padding:0 4vw;grid-template-rows:12% 72% 8% 8%}
   .studio h1{font-size:min(14vw,8svh)}
-  #productions{width:100%;flex:none;gap:0}
-  #productions a{font-size:3.26vw;padding:.32em .23em}
-  #productions sup{display:none}
   #workspace{width:100%;display:grid;grid-template-columns:1fr min(39vw,17svh);grid-template-rows:50% 7% 43%;align-items:center;column-gap:4vw}
   .reference{display:contents}
   #board{grid-area:1/1/2/3;width:min(100%,50svh);justify-self:center}
@@ -146,7 +136,7 @@ html:has(#inspect[open]){overflow:hidden}
   .studio h1{font-size:10svh}
   #explanation p{font-size:2.6svh}
   .reference{width:65svh}
-  #productions a,#steps button{font-size:3svh}
+  #steps button{font-size:3svh}
   #explanation h2{font-size:4svh}
   #steps button{padding:.35em 0}
   .timing,.advance button{font-size:2.4svh}

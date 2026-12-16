@@ -414,7 +414,7 @@ img.bending,.bending > :is(img,video.inline-video){opacity:0}
 }
 .home-films.scene-stream button[aria-pressed=true]{transform:none}
 .scene-stream::after{
-  content:"";position:absolute;inset:100% 0 auto;height:100dvh;background:var(--paper);z-index:1;
+  content:"";position:absolute;inset:100% 0 auto;height:100dvh;background:var(--paper);z-index:0;
 }
 .landing-copy{z-index:2}
 .home-films.player-config{
