@@ -105,6 +105,9 @@ function createProcess(motion) {
     if(movie){
       el.controls=el.playsInline=true;
       if(file==="carla.mp4"){
+        const english=make("track","",el);
+        english.kind="subtitles";english.srclang="en";english.label="English";
+        english.src=base+"carla.en.vtt";english.default=true;
         const track=make("track","",el);
         track.kind="captions";track.srclang="es";track.label="Español";track.src=base+"carla.vtt";
       }
@@ -320,8 +323,8 @@ function createProcess(motion) {
       return btn;
     }
     if(mode==="voice"){
-      row("voice1","Off-camera question","«¡Carla, Carla! ¿Es verdad que…?»",[0,5.96]);
-      row("voice2","Carla’s reply","«Sí. Pero ven, mira esto.»",[5.96,37.75]);
+      row("voice1","Off-camera question","“Carla, Carla! Is it true that…?”",[0,5.96]);
+      row("voice2","Carla’s reply","“Yes. But come look at this.”",[5.96,37.75]);
     } else if(mode==="cuts"){
       cuts.forEach(([start,phrase],i)=>{
         const n=i+1,guide=guideFor(n);
