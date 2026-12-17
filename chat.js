@@ -117,7 +117,7 @@ import {createChatGallery} from "./chat-gallery.js";
     input.placeholder=copy.placeholder;
     pending.firstElementChild.textContent=copy.thinking;
   }
-  useLanguage(navigator.language.split("-")[0]);
+  useLanguage(document.documentElement.lang.split("-")[0] || "en");
   setProse(log.firstElementChild,copy.hello);
   [...starters.children].forEach((el,i)=>{el.textContent=copy.starters[i];});
 
