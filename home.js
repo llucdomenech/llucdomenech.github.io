@@ -42,7 +42,7 @@ function closingSection(name,assets) {
     const card = document.createElement(isFilm ? "button" : "img");
     if (isFilm) {
       card.type = "button";
-      card.setAttribute("aria-label",asset.description || asset.label);
+      site.attr(card,"aria-label",asset.description || asset.label);
       card.setAttribute("aria-pressed","false");
       const video = document.createElement("video");
       video.muted = video.defaultMuted = video.loop = video.playsInline = true;
@@ -50,7 +50,7 @@ function closingSection(name,assets) {
       video.src = asset.src;
       card.append(video);
     } else {
-      card.alt = asset.label;
+      site.attr(card,"alt",asset.label);
       card.decoding = "async";
     }
     section.append(card);
@@ -101,7 +101,7 @@ let contactShift = 0;
 const scenes = wildScenes.map((scene,i)=>{
   const card = document.createElement("button");
   card.type = "button";
-  card.setAttribute("aria-label",scene.title);
+  site.attr(card,"aria-label",scene.title);
   card.setAttribute("aria-pressed","false");
   const video = document.createElement("video");
   video.muted = video.defaultMuted = video.loop = video.playsInline = true;
@@ -133,7 +133,7 @@ function soundWanted() {
 function setFeatureSound(on) {
   animation.muted = !on;
   soundButton.setAttribute("aria-pressed",String(on));
-  soundButton.setAttribute("aria-label",on ? "Mute" : "Enable sound");
+  site.attr(soundButton,"aria-label",on ? "Mute" : "Enable sound");
 }
 async function playFeature(sound) {
   setFeatureSound(sound);

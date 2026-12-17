@@ -193,7 +193,7 @@ export function createChatGallery(panel,groups){
       }
     }
     if(!item) return;
-    const title=item.title;
+    const title=site.translate(item.title,lang);
     const reply={es:"Aquí va "+title+".",ca:"Aquí tens "+title+".",en:"Here’s "+title+".",
       fr:"Voici "+title+".",ja:title+" です。",zh:"这是 "+title+"。"};
     return [reply[lang]||title,item.id,false,[item.key]];
@@ -212,6 +212,7 @@ export function createChatGallery(panel,groups){
     label(prev,labels[2]);
     label(next,labels[3]);
     caption.title=labels[5];
+    for(const button of panel.querySelectorAll(".gallery-card")) button.title=labels[4];
   }
   function pause(){
     stage.querySelector("video")?.pause();
@@ -237,7 +238,7 @@ export function createChatGallery(panel,groups){
     side.querySelector(".gallery-position").textContent=two(index+1)+" / "+two(entries.length);
     prev.disabled=next.disabled=entries.length<2;
     caption.href=item.href;
-    caption.textContent=item.title+" ↗";
+    site.text(caption,()=>site.translate(item.title)+" ↗");
     position();
     if(!changed && stage.childElementCount) {
       const currentVideo=stage.querySelector("video");
@@ -253,8 +254,8 @@ export function createChatGallery(panel,groups){
     if(movie){
       view.controls=view.playsInline=view.defaultMuted=view.muted=true;
       view.poster=item.thumb;
-      view.setAttribute("aria-label",item.title);
-    }else view.alt=item.title;
+      site.attr(view,"aria-label",item.title);
+    }else site.attr(view,"alt",item.title);
     view.onerror=()=>{
       if(view.isConnected) stage.replaceChildren(caption.cloneNode(true));
     };
@@ -349,7 +350,7 @@ export function createChatGallery(panel,groups){
       current=active?indexOf(active):-1;
       entries.forEach((item,index)=>{
         const btn=buttons.get(item.src)||thumbnail(item);
-        label(btn,two(index+1)+" · "+item.title);
+        for(const prop of ["title","aria-label"]) site.attr(btn,prop,()=>two(index+1)+" · "+site.translate(item.title));
         btn.onclick=()=>select(indexOf(item));
         strip.append(btn);
       });
@@ -364,7 +365,7 @@ export function createChatGallery(panel,groups){
       const btn=thumbnail(item);
       btn.classList.add("gallery-card");
       const title=document.createElement("span");
-      title.textContent=item.title.replace(/ · \d+$/,"");
+      site.text(title,item.title.replace(/ · \d+$/,""));
       btn.append(title);
       const more=item.type==="video"?0:picks.filter(p=>p.type==="image" && p.title.replace(/ · \d+$/,"")===group).length-1;
       if(more) {
@@ -372,7 +373,7 @@ export function createChatGallery(panel,groups){
         count.textContent="+"+more;
         btn.append(count);
       }
-      btn.title=labels[4];
+      site.attr(btn,"title",()=>labels[4]);
       btn.setAttribute("aria-controls","chat-gallery");
       btn.onclick=()=>open(indexOf(item),true,true);
       parent.append(btn);

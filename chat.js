@@ -1,7 +1,7 @@
 import {callbackDraft,replyChannel,recapRequest,contextTurns,maxTurns,clean, destinations, emailPattern, phonePattern, businessAnswer, presentAnswer, namedProject, projectMentions, selectionForReply, quickAnswer} from "./chat-guide.js";
 
-import {transcriptFromLog,contactText} from "./contact-content.js";
-import {createChatGallery} from "./chat-gallery.js";
+import {transcriptFromLog,contactText} from "./contact-content.js?v=5";
+import {createChatGallery} from "./chat-gallery.js?v=5";
 
 (() => {
   const panel=document.getElementById("chat");
@@ -117,9 +117,14 @@ import {createChatGallery} from "./chat-gallery.js";
     input.placeholder=copy.placeholder;
     pending.firstElementChild.textContent=copy.thinking;
   }
-  useLanguage(navigator.language.split("-")[0]);
-  setProse(log.firstElementChild,copy.hello);
-  [...starters.children].forEach((el,i)=>{el.textContent=copy.starters[i];});
+  const greeting=log.firstElementChild;
+  site.onChange(()=>{
+    useLanguage(site.lang);
+    if(!turns.length) setProse(greeting,copy.hello);
+    [...starters.children].forEach((el,i)=>{el.textContent=copy.starters[i];});
+    for(const button of log.querySelectorAll(".request-button")) button.textContent=copy.request;
+    if(!request.hidden) requestLabels();
+  });
 
   function language(raw,q) {
     if(/[ぁ-ヿ]|見積|料金|連絡先|納期|電話番号/.test(raw)) useLanguage("ja");
@@ -142,7 +147,7 @@ import {createChatGallery} from "./chat-gallery.js";
     const id=namedProject(q) || topic(q);
     if(staticSite) {
       if(id==="films") return [copy.films,id];
-      if(id && Object.hasOwn(destinations,id)) return [destinations[id][0],id];
+      if(id && Object.hasOwn(destinations,id)) return [site.translate(destinations[id][0],lang),id];
       return [copy.redirect,"",true];
     }
     return [copy.unavailable,id,true];
@@ -189,7 +194,7 @@ import {createChatGallery} from "./chat-gallery.js";
   function link(parent,label,href) {
     const a=document.createElement("a");
     a.href=href;
-    a.textContent=label+" ↗";
+    site.text(a,()=>site.translate(label)+" ↗");
     parent.append(a);
   }
   const scrollBottom=()=>{feed.scrollTop=feed.scrollHeight;};
@@ -269,14 +274,18 @@ import {createChatGallery} from "./chat-gallery.js";
     setNote(message || callbackDraft(reviewedSummary,turns,channel));
     form.hidden=true;
     request.hidden=false;
+    requestLabels();
+    field.focus({preventScroll:true});
+    scrollBottom();
+  }
+  function requestLabels(){
+    addBrief.textContent=copy.addBrief;
     setProse(request.querySelector(".request-notice"),copy.notice);
     field.previousElementSibling.textContent=channel==="email"?copy.emailField:channel==="phone"?copy.phoneField:copy.field;
     note.previousElementSibling.textContent=copy.note;
     request.querySelector(".cancel-request").textContent=copy.cancel;
     setProse(status,mailReady?"":copy.manual);
     submit.textContent=mailReady?copy.send:copy.draft;
-    field.focus({preventScroll:true});
-    scrollBottom();
   }
   function closeRequest() {
     request.hidden=true;
@@ -304,8 +313,8 @@ import {createChatGallery} from "./chat-gallery.js";
     }
     const transcript=transcriptFromLog(log,examplesByReply);
     if(!mailReady) {
-      const body=contactText(contact,details,transcript,shownMedia,document.baseURI);
-      location.href=email+"?subject="+encodeURIComponent("Portfolio · Solicitud de contacto")+"&body="+encodeURIComponent(body);
+      const body=contactText(contact,details,transcript,shownMedia,document.baseURI,lang,site.translate);
+      location.href=email+"?subject="+encodeURIComponent(lang==="en"?"Portfolio · Project enquiry":"Portfolio · Solicitud de contacto")+"&body="+encodeURIComponent(body);
       setProse(status,copy.manual);
       return;
     }

@@ -156,7 +156,7 @@ function buildScenes(item,route) {
   const hero=make("div","project-hero single-film",detail);
   const poster=make("img","",hero);
   const bar=make("nav","scene-bar",detail);
-  bar.setAttribute("aria-label","Scenes");
+  site.attr(bar,"aria-label","Scenes");
   const current=item.scenes.findIndex(scene=>route===scene.slug);
   const clips=item.scenes.map(scene=>playback.attach(hero,scene.film.src,scene.title,scene.poster));
   const buttons=item.scenes.map((scene,i)=>{
@@ -165,14 +165,14 @@ function buildScenes(item,route) {
     thumb.src=scene.poster;
     thumb.alt="";
     make("small","",button).textContent=String(i+1).padStart(2,"0");
-    make("span","",button).textContent=scene.title;
+    site.text(make("span","",button),scene.title);
     button.onclick=()=>select(i);
     return button;
   });
   const select=bindScenes(clips,Math.max(0,current),index=>{
     const clip=clips[index];
     poster.src=item.scenes[index].poster;
-    poster.alt=item.scenes[index].title;
+    site.attr(poster,"alt",item.scenes[index].title);
     hero.style.setProperty("--ratio",clip.videoWidth/clip.videoHeight||9/16);
     buttons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
     schedule();
@@ -203,7 +203,7 @@ function buildGallery(item,assets) {
       }
     } else {
       const image=make("img","",figure);
-      image.alt=item.title+" — "+asset.label;
+      site.attr(image,"alt",()=>site.translate(item.title)+" — "+site.translate(asset.label));
       if(asset.ratio) image.style.aspectRatio=asset.ratio;
       image.loading="lazy";
       image.src=asset.src;
@@ -217,7 +217,7 @@ function buildDetail(item,route) {
   else {
     const hero=make("div","project-hero",detail);
     const coverImage=make("img","",hero);
-    coverImage.alt=item.title;
+    site.attr(coverImage,"alt",item.title);
     coverImage.src=item.poster;
     coverImage.style.objectPosition="center "+((item.focus??.4)*100)+"%";
     if(heroFilm) {
@@ -228,17 +228,29 @@ function buildDetail(item,route) {
     }
   }
   const heading=make("header","project-heading",detail);
-  make("h1","project-title",heading).textContent=item.title;
-  make("small","",heading).textContent=item.category;
+  site.text(make("h1","project-title",heading),item.title);
+  const category=make("small","",heading);
+  if(item.slug==="avatar") site.text(category,item.category,item.scenes.length+" avatares");
+  else if(item.slug==="wild-in-flow") site.text(category,item.category,"Vídeo · "+item.scenes.length+" escenas");
+  else site.text(category,item.category);
   const meta=make("div","project-meta",detail);
   const home="index.html";
   const back=make("a","tag",meta);
   back.href=home;
-  back.textContent="Back to Home";
+  site.text(back,"Back to Home");
   const projectIds={macarrisme:"macarrisme-catala",pisa:"pisa-campaign",stills:"city-cafe"};
   const summary=item.scenes ? item.summary : projects.get(projectIds[item.slug]||item.slug)?.description;
   if(summary) {
-    setProse(make("p","summary",meta),summary);
+    const summaries={
+      pisa:["Pisa’s blue and black stripes travel from the city’s cafés and archways to the Tuscan countryside.","Las rayas azules y negras del Pisa recorren los cafés y soportales de la ciudad hasta perderse en la campiña toscana."],
+      bicifocus:["One ride, two worlds. A short film for Wild that swaps city traffic for open hills.","Un trayecto en bici entre dos mundos. Un corto para Wild que cambia el tráfico de la ciudad por el verde de las colinas."],
+      "the-next-human":["A road movie for Wild, set in the desert.","Un viaje por el desierto en una pieza para Wild."],
+      roadstar:["A car takes the lead in this short film.","Un corto con el coche como protagonista."],
+      stills:["Portraits, product photography and a short film, all over coffee.","Retratos, fotografía de producto y un corto a la hora del café."],
+      macarrisme:[summary,"Lettering cromado para la gira de Baya Baye de 2026."],
+      "player-config":["An animated footballer takes shape in a video game’s character editor.","Un futbolista animado cobra vida en el editor de personajes de un videojuego."]
+    };
+    site.prose(make("p","summary",meta),...(summaries[item.slug]||[summary]));
   }
   if(item.scrollGallery) {
     buildGallery(item,item.scenes.slice(1).map(scene=>({
@@ -249,7 +261,7 @@ function buildDetail(item,route) {
   }
   const exit=make("a","return-home",detail);
   exit.href=home;
-  exit.textContent="Home ↗";
+  site.text(exit,()=>site.translate("Home")+" ↗");
   setupReturn(exit,heroFilm && item.assets.length===1 ? detail.querySelector("video") : null);
 }
 
@@ -284,12 +296,12 @@ function setupReturn(exit,film) {
 
 // Each document initializes only its own gallery. Native history restores scroll.
 if(detailItem) {
-  document.title=detailItem.title+" — Lluc Domenech";
+  site.text(document.querySelector("title"),()=>site.translate(detailItem.title)+" — Lluc Domenech");
   buildDetail(detailItem,slug);
   const scene=detailItem.scenes?.findIndex(item=>item.slug===slug);
   if(detailItem.scrollGallery && scene>0) detail.querySelectorAll("video")[scene].scrollIntoView({block:"center"});
 } else if(detail) {
-  location.replace("index.html");
+  location.replace(languageLink(new URL("index.html",location.href)));
 } else if(categoryRoot) {
   buildCategory(categoryRoot,currentPage);
 }
@@ -301,7 +313,7 @@ const pageNames={"index.html":"Llukis","about.html":"About","process.html":"Proc
 function titleCard(url,entering) {
   const page=url.pathname.split("/").pop();
   const item=page==="project.html" && projectFor(url.searchParams.get("id"));
-  const title=item?.title||categories[page.replace(/\.html$/,"")]||pageNames[page]||"Llukis";
+  const title=site.translate(item?.title||categories[page.replace(/\.html$/,"")]||pageNames[page]||"Llukis");
   const label=curtain.querySelector(".transition-title");
   const marker=curtain.querySelector("small");
   marker.textContent="000";

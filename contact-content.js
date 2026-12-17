@@ -10,24 +10,26 @@ export function transcriptFromLog(log,examples){
 
 export const speaker=role=>role==="visitor"?"Visitante":"Asistente de Lluc";
 
-export function contactText(contact,note,transcript,media,base){
-  const first=(contact.includes("@")?"Escribe a ":"Llama a ")+contact;
+export function contactText(contact,note,transcript,media,base,lang="es",translate=s=>s){
+  const en=lang==="en";
+  const title=src=>translate(media[src].title,lang);
+  const first=(contact.includes("@")?(en?"Email ":"Escribe a "):(en?"Call ":"Llama a "))+contact;
   if(!transcript.length) return first+"\n\n"+note.trim();
   const lines=[first];
-  if(note.trim()) lines.push("Mensaje para Lluc\n"+note.trim());
+  if(note.trim()) lines.push((en?"Message for Lluc\n":"Mensaje para Lluc\n")+note.trim());
   const shown=new Map();
   const dialogue=transcript.map(({role,text,examples})=>{
     const refs=examples.map(src=>{
       if(!shown.has(src)) shown.set(src,shown.size+1);
-      return "["+shown.get(src)+"] "+media[src].title;
+      return "["+shown.get(src)+"] "+title(src);
     });
-    return speaker(role)+"\n"+text+(refs.length?"\n→ "+refs.join(" · "):"");
+    return (en?(role==="visitor"?"Visitor":"Lluc’s assistant"):speaker(role))+"\n"+text+(refs.length?"\n→ "+refs.join(" · "):"");
   });
   if(shown.size){
-    lines.push("Ejemplos mostrados\n"+Array.from(shown,([src,n])=>
-      "["+n+"] "+media[src].title+" · "+(media[src].type==="video"?"Vídeo":"Imagen")+"\n"+new URL(src,base).href
+    lines.push((en?"Work shown\n":"Ejemplos mostrados\n")+Array.from(shown,([src,n])=>
+      "["+n+"] "+title(src)+" · "+(media[src].type==="video"?(en?"Video":"Vídeo"):(en?"Image":"Imagen"))+"\n"+new URL(src,base).href
     ).join("\n"));
   }
-  lines.push("Conversación completa",...dialogue);
+  lines.push(en?"Full conversation":"Conversación completa",...dialogue);
   return lines.join("\n\n");
 }

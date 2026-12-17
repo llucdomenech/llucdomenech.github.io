@@ -10,16 +10,18 @@
   <title>Lluc Domenech — Creative Direction & AI Production</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <link rel="stylesheet" href="chat.css">
-  <script defer src="motion.js?v=4"></script>
+  <link rel="preload" href="layout.js?v=5" as="script">
+  <script src="language.js?v=5"></script>
+  <script defer src="motion.js?v=5"></script>
   <script defer src="sculpture.js"></script>
   <script defer src="catalog.js"></script>
   <script defer src="selection.js"></script>
-  <script defer src="categories.js"></script>
-  <script defer src="home.js?v=4"></script>
-  <script defer src="chat-copy.js"></script>
-  <script type="module" src="chat.js?v=3"></script>
+  <script defer src="categories.js?v=5"></script>
+  <script defer src="home.js?v=5"></script>
+  <script defer src="chat-copy.js?v=5"></script>
+  <script type="module" src="chat.js?v=5"></script>
 </head>
 <body data-page="index">
   <main class="home-stage">
@@ -103,11 +105,11 @@
       </a>
       <div class="landing-copy">
         <h2><a href="about.html">Lluc Domenech©</a></h2>
-        <p>AI creative director based in Barcelona.</p>
-        <p>I make films, campaigns and digital characters using AI for video, image, motion and 3D.</p>
+        <p>I’m an AI creative director based in Barcelona.</p>
+        <p>I blend photography, motion design and 3D to create films, campaigns and digital characters.</p>
         <button id="chat-launch" aria-haspopup="dialog" aria-controls="chat" aria-expanded="false">
           <img src="assets/ld.svg" alt="">
-          Ask about Lluc’s work
+          <span>Ask about my work</span>
           <span class="chat-arrow" aria-hidden="true">↑</span>
         </button>
       </div>
@@ -129,7 +131,7 @@
     <div class="chat-thread">
     <header>
       <img src="assets/ld.svg" alt="">
-      <h2 id="chat-title">Asistente de Lluc</h2>
+      <h2 id="chat-title">Lluc’s assistant</h2>
       
       <button type="button" id="gallery-toggle" aria-controls="chat-gallery" aria-expanded="false" hidden>
         <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>
@@ -139,7 +141,7 @@
     </header>
     <div class="chat-scroll">
       <div role="log" aria-label="Conversation" aria-live="polite">
-        <p>Hi! I’m Lluc’s assistant.<br>What would you like to create with Lluc?</p>
+        <p>Hi! I’m Lluc’s assistant.<br>What are you working on?</p>
       </div>
       <div class="chat-starters">
         <button>Show me films</button>
@@ -157,7 +159,7 @@
       <div><button type="button" class="cancel-request">Cancel</button><button type="submit">Send to Lluc</button></div>
     </form>
     <form class="chat-compose">
-      <textarea dir="auto" rows="1" aria-label="Message Asistente de Lluc" placeholder="Ask a question…" maxlength="600" autofocus required></textarea>
+      <textarea dir="auto" rows="1" aria-label="Message Lluc’s assistant" placeholder="Ask a question…" maxlength="600" autofocus required></textarea>
       <button class="chat-arrow" aria-label="Send message" disabled>↑</button>
     </form>
     </div>
@@ -176,6 +178,6 @@
       <div class="gallery-strip"></div>
     </aside>
   </dialog>
-  <script src="layout.js?v=4"></script>
+  <script src="layout.js?v=5"></script>
 </body>
 </html>

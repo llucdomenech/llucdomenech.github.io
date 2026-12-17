@@ -2,35 +2,57 @@
 
 // The in/out points refer to the supplied masters, not the raw takes.
 function createProcess(motion) {
+  // Each step pairs its English copy with [tab, heading, explanation] in Spanish.
   const films=[
     {id:"snow",hash:"snowboard",name:"Wild Snowboard",duration:33,steps:[
-      ["Rider","Character design","The amber visor, green gloves and black shell make the rider easy to follow, even when the camera cuts from a close-up to a jump.",10.6,14.4,["rider"]],
-      ["Cast","Seven supporting riders","Each extra has a different silhouette and a colour cue. The crowd fills the lift queue while the lead stays in black.",4,8.35,Array.from({length:7},(_,i)=>"extra"+(i+1))],
-      ["Lift","Through the clouds","The red safety bar stays in place across three chairlift studies. The mountain disappears behind mist, then the snow turns into cloud.",13.8,17.4,["sky4","sky5","sky6"]],
-      ["Snowpark","Building the run","An overhead view sets out the course. Lower angles follow the lip of each jump and show where the rider lands.",17.4,29.8,["sky7","sky9","sky10","sky11","sky12","sky8"]],
-      ["Edit","From slope to sky","The cut moves from a crowded slope to a quiet lift. A whiteout hides the switch to a snowpark above the clouds.",0,33]
+      ["Rider","Character design","I gave the rider amber goggles, green gloves and a black jacket. You can pick him out just as easily in a wide shot of a jump as in a close-up.",
+       ["Perfil", "El protagonista", "La máscara ámbar, los guantes verdes y la chaqueta negra te permiten seguir al protagonista incluso cuando pasamos de un primer plano a un salto."],10.6,14.4,["rider"]],
+      ["Cast","Seven supporting riders","Each rider in the lift queue has a distinct silhouette and a splash of colour. That leaves our lead in black, easy to spot in the crowd.",
+       ["Reparto", "Siete secundarios", "Cada personaje tiene una silueta y un color propios. Así reconoces al protagonista, de negro, hasta en la cola del telesilla."],4,8.35,Array.from({length:7},(_,i)=>"extra"+(i+1))],
+      ["Lift","Through the clouds","Watch the red safety bar. It stays put across all three tests as the mountain fades into mist and the snow gives way to clouds.",
+       ["Telesilla", "Entre nubes", "En las tres pruebas mantuve fija la barra roja del telesilla. Primero la niebla oculta la montaña y luego la nieve se convierte en una nube."],13.8,17.4,["sky4","sky5","sky6"]],
+      ["Snowpark","Mapping the run","I mapped out the course from above, then dropped the camera to snow level to show where the rider takes off and lands.",
+       ["Pista", "Trazar el recorrido", "Un plano cenital dibuja el recorrido. A ras de nieve se aprecia dónde despega el protagonista y cómo aterriza."],17.4,29.8,["sky7","sky9","sky10","sky11","sky12","sky8"]],
+      ["Edit","From slope to sky","The bustle of the slope gives way to a quiet chairlift ride. A whiteout hides the cut to a snowpark above the clouds.",
+       ["Montaje", "De la pista al cielo", "Del bullicio de la pista pasamos al silencio del telesilla. La imagen se funde en blanco y, al despejarse, aparece un parque de saltos sobre las nubes."],0,33]
     ]},
     {id:"bike",hash:"bicifocus",name:"BICIFOCUS",duration:33.26,steps:[
-      ["Rider","Character design","The rider’s portrait and full-length views keep the moustache, camouflage top, backpack and leg tattoos consistent from street to hillside.",5.75,10.7,["bike-rider.png"]],
-      ["Product","Product continuity","The same tin appears closed, sealed and open. The hinge, paper fold and eight chocolate squares give the close-ups a precise order.",10.7,16.3,["bike-product.png"]],
-      ["Worlds","Two landscapes","Crosswalks and yellow taxis fill the city frames. The streets give way to soft green hills, with the handlebars anchoring the transition.",14.8,20.2,["city50","city49","city48"]],
-      ["Motion","Testing the transition","One take holds on the tin as the city changes. A second tests the ride through the grass from the wheel, the handlebars and above.",15.4,28.8,["take3.mp4","take4.mp4"]],
-      ["Edit","Breaking out of traffic","Quick cuts through traffic slow down as the rider opens the tin. The next stretch of the ride has room for wider shots.",0,33.26]
+      ["Rider","Designing the cyclist","I used portraits and full-length shots to keep the cyclist recognisable from the city to the hills. Look for the moustache, camouflage top, backpack and leg tattoos.",
+       ["Ciclista", "Diseño del ciclista", "Usé retratos y vistas de cuerpo entero para mantener los detalles del ciclista al cambiar de escenario. Fíjate en el bigote, la camiseta de camuflaje, la mochila y los tatuajes."],5.75,10.7,["bike-rider.png"]],
+      ["Product","One tin, three views","I worked out how the tin would look closed, sealed and open. The hinge, the fold in the paper and the eight squares of chocolate guided the sequence of close-ups.",
+       ["Producto", "Una misma lata", "La lata aparece cerrada, precintada y abierta. La bisagra, el pliegue del papel y las ocho onzas de chocolate marcan el orden de los planos de detalle."],10.7,16.3,["bike-product.png"]],
+      ["Worlds","Two landscapes","Crosswalks and yellow taxis give way to rolling green hills. Keeping the handlebars in frame ties the two places together.",
+       ["Entorno", "Dos paisajes", "Los pasos de cebra y los taxis amarillos dan paso a colinas verdes. El manillar se mantiene en cuadro y une los dos mundos."],14.8,20.2,["city50","city49","city48"]],
+      ["Motion","Testing the transition","In the first test, the camera stays on the tin as the city changes. In the second, we follow the ride across the grass from the wheel, the handlebars and overhead.",
+       ["Pruebas", "El cambio de escena", "En la primera prueba, la ciudad cambia alrededor de la lata. En la segunda, seguimos la bici por la hierba desde la rueda, el manillar y el aire."],15.4,28.8,["take3.mp4","take4.mp4"]],
+      ["Edit","Breaking out of traffic","The quick cuts through traffic slow down as the cyclist opens the tin. Out in the hills, the shots get wider and the ride takes on a new rhythm.",
+       ["Montaje", "Salir del tráfico", "Los cortes rápidos del tráfico se espacian cuando el ciclista abre la lata. Ya en el campo, los planos se abren y el viaje cambia de ritmo."],0,33.26]
     ]},
     {id:"red",hash:"la-hora-roja",name:"La hora roja",duration:26,steps:[
-      ["Wolf","The wolf","The shoulders of the suit form a sharp triangle. Front, profile and back views keep that silhouette intact through the chase.",2.45,5.4,["cast1"]],
-      ["Hare","The hare","The teal jacket separates the hare from the harbour. The long ears carry the direction of movement as the character turns.",4,7.3,["cast2"]],
-      ["Gull","The handoff","The gull’s wing tips and orange feet read against the red sun. The bird picks up the movement as the chase reaches the water.",7.3,9.8,["cast3"]],
-      ["Sound","Sound design","Six lines of dialogue sit over the boat ambience. Switch tracks to hear the graphic effects on their own or in the final mix.",0,26,"layers"],
-      ["Edit","A chase in 26 seconds","A red envelope connects the car, the dock and the boat. A long two-shot lets the exchange between the wolf and the hare play out.",0,26]
+      ["Wolf","The wolf","The shoulders of the suit form a sharp triangle. I drew on front, side and back views to keep that silhouette intact throughout the chase.",
+       ["Lobo", "El lobo", "Los hombros del traje dibujan un triángulo. Las vistas de frente, de perfil y de espaldas me ayudan a mantener esa silueta durante la persecución."],2.45,5.4,["cast1"]],
+      ["Hare","The hare","The teal jacket stands out against the harbour. As the hare turns, the ears tell us which way the chase is heading.",
+       ["Liebre", "La liebre", "La chaqueta verde azulada destaca sobre el fondo del puerto. Cuando la liebre gira, las orejas nos indican hacia dónde va."],4,7.3,["cast2"]],
+      ["Gull","The handoff","The gull’s wingtips and orange feet stand out against the red sun. As the chase reaches the water, the gull takes over.",
+       ["Gaviota", "El relevo", "Las puntas de las alas y las patas naranjas se recortan contra el sol rojo. Al llegar al agua, la gaviota toma el relevo de la persecución."],7.3,9.8,["cast3"]],
+      ["Sound","Sound design","Six lines of dialogue play over the sounds of the boat. Switch tracks to hear the sound effects for the graphics on their own or in the final mix.",
+       ["Sonido", "Diseño de sonido", "Seis frases de diálogo sobre el sonido ambiente del barco. Cambia de pista para escuchar los efectos de los gráficos por separado o en la mezcla final."],0,26,"layers"],
+      ["Edit","A chase in 26 seconds","A red envelope connects the car, the dock and the boat. I held the wolf and the hare together in one long shot to let the exchange play out.",
+       ["Montaje", "26 segundos de persecución", "Un sobre rojo conecta el coche, el muelle y el barco. Un plano largo con el lobo y la liebre juntos deja que la escena respire."],0,26]
     ]},
     {id:"carla",hash:"carla",name:"Carla, Carla",duration:40.25,steps:[
-      ["Carla","Avatar design","I design Carla and generate her Spanish voice separately. Her portrait, white shirt and gold jewellery keep her recognisable across four speaking clips.",5.7,8.46,["portrait"]],
-      ["Studio","Matching the set","The empty desk fixes the laptop and camera position. A continuity frame brings Carla back into the same light between takes.",0,8.46,["set","continuity"]],
-      ["Voice","Spanish voice first","I generate the question and Carla’s reply separately from the video. That lets me fine-tune Spanish pronunciation, rhythm and pauses before animating her.",0,8.46,"voice"],
-      ["Cuts","Cutting the dialogue","I split the voices at natural pauses. Six cuts form four guides for Carla’s on-camera takes. The other four play over the graphics.",0,8.46,"cuts"],
-      ["Clips","From speech to motion","I generate each clip in Happy Wan using a reference frame and a voice guide. In take 01, six seconds of silence let Carla listen before she answers.",0,8.46,"clips"],
-      ["Edit","Putting it together","I restore the off-camera question, remove music from the second take and cut between Carla and four animated graphics. Her voice ties the shots together.",0,40.25]
+      ["Carla","Designing Carla","I designed Carla and created her Spanish voice separately. Her portrait, white shirt and gold jewellery gave me a visual reference for all four takes.",
+       ["Carla", "Diseño del avatar", "Diseñé a Carla y generé su voz en español por separado. Su retrato, la camisa blanca y las joyas doradas sirven de referencia para las cuatro tomas."],5.7,8.46,["portrait"]],
+      ["Studio","Matching the set","I started with an empty desk to place the laptop and camera. A reference frame helped me match the lighting on Carla between takes.",
+       ["Estudio", "El mismo espacio", "La mesa vacía me sirve para fijar la cámara y el portátil. Con una imagen de referencia, mantengo la misma luz sobre Carla en cada toma."],0,8.46,["set","continuity"]],
+      ["Voice","Voice comes first","I generated the question and Carla’s reply before animating her. That gave me time to fine-tune the Spanish pronunciation, rhythm and pauses.",
+       ["Voz", "Primero, la voz", "Generé la pregunta y la respuesta de Carla antes de crear el vídeo. Así pude afinar la pronunciación en español, el ritmo y las pausas antes de animarla."],0,8.46,"voice"],
+      ["Cuts","Cutting the dialogue","I split the audio at natural pauses. Six excerpts became four voice guides for Carla’s on-camera takes. The other four play over the graphics.",
+       ["Cortes", "Cómo dividí el audio", "Corté el diálogo por las pausas naturales. Con seis fragmentos preparé cuatro guías para las tomas de Carla y reservé los otros cuatro para los gráficos."],0,8.46,"cuts"],
+      ["Clips","From speech to motion","For each take, I paired a reference frame with a voice guide in Happy Wan. I left six seconds of silence at the start so Carla could listen before answering.",
+       ["Tomas", "De la voz al gesto", "En Happy Wan combiné una imagen de referencia y una guía de voz para cada toma. En la primera dejé seis segundos de silencio para que Carla escuchara antes de responder."],0,8.46,"clips"],
+      ["Edit","The final cut","I brought back the off-camera question, took the music out of the second take and cut between Carla and four animated graphics. Her voice holds the edit together.",
+       ["Edición", "El montaje final", "Recuperé la pregunta en off, quité la música de la segunda toma y alterné los planos de Carla con cuatro gráficos animados. La voz da continuidad al montaje."],0,40.25]
     ]}
   ];
   const root=byId("process"), stage=byId("workspace"), steps=byId("steps");
@@ -68,6 +90,9 @@ function createProcess(motion) {
     film.steps.forEach((_,j)=>selectors.push({film,j,start,hash:film.hash+(j?"-"+(j+1):"")}));
   });
   const next=byId("next-stage");
+  next.replaceChildren();
+  const nextWide=make("span","long-label",next);
+  const nextShort=make("span","short-label",next);
   next.onclick=()=>go(active===count-1?0:active+1);
   window.addEventListener("hashchange",fromHash);
   document.addEventListener("keydown",e=>{
@@ -105,8 +130,14 @@ function createProcess(motion) {
     if(movie){
       el.controls=el.playsInline=true;
       if(file==="carla.mp4"){
-        const track=make("track","",el);
-        track.kind="captions";track.srclang="es";track.label="Español";track.src=base+"carla.vtt";
+        for(const code of ["es","en"]){
+          const track=make("track","",el);
+          track.kind=code==="es"?"captions":"subtitles";
+          track.srclang=code;
+          track.label=code==="es"?"Español":"English";
+          track.default=code==="en" && site.lang==="en";
+          track.src=base+(code==="es"?"carla.vtt":"carla-en.vtt");
+        }
       }
     } else el.alt=title;
     dialog.setAttribute("aria-label",title);
@@ -134,8 +165,7 @@ function createProcess(motion) {
   function setSound(on){
     unmuted=on;
     sound.setAttribute("aria-pressed",String(on));
-    sound.setAttribute("aria-label",on?"Mute":"Enable sound");
-    sound.title=sound.getAttribute("aria-label");
+    for(const prop of ["aria-label","title"]) site.attr(sound,prop,on?"Mute":"Enable sound");
     syncMedia();
   }
   function syncMedia(){
@@ -184,7 +214,7 @@ function createProcess(motion) {
     if(strip) for(const node of strip.children) {
       const current=t>=+node.dataset.start && t<+node.dataset.end;
       node.classList.toggle("current",current);
-      if(current && node.dataset.caption) byId("phase").textContent=node.dataset.caption;
+      if(current && node.dataset.caption && byId("phase").textContent!==site.translate(node.dataset.caption)) site.text(byId("phase"),node.dataset.caption);
     }
     if(stem && !stem.paused && Math.abs(stem.currentTime-t)>.14) stem.currentTime=t;
   }
@@ -202,14 +232,14 @@ function createProcess(motion) {
   async function timeline(node,layers){
     const data=await tracks;
     if(!node.isConnected) return;
-    if(!data) {setProse(node,"The timeline couldn’t load. Watch the film to see the complete edit.");return;}
+    if(!data) {site.prose(node,"The timeline couldn’t load. Watch the film to see the complete edit.","No se ha podido cargar la línea de tiempo. Abre el vídeo para ver el montaje completo.");return;}
     const track=data[project.id];
     const stack=make("div","sequence",node);
     if(layers){
       for(const [i,name] of [[2,"Voices & ambience"],[3,"Graphic effects"],[1,"Final mix"]]) {
         const btn=make("button","channel",stack);
         btn.setAttribute("aria-pressed",String(i===1));
-        make("span","",btn).textContent=name;
+        site.text(make("span","",btn),name);
         waveform(btn,data.layers[i-1]);
         btn.onclick=()=>{
           stem?.pause();
@@ -229,12 +259,13 @@ function createProcess(motion) {
         const btn=make("button","",strip);
         btn.dataset.start=t;btn.dataset.end=track.times[i+1]||project.duration;
         btn.style.flexGrow=btn.dataset.end-t;
-        btn.title="Jump to "+t.toFixed(2)+"s";
+        const timeLabel=()=>site.choose("Jump to "+t.toFixed(2)+"s","Ir al segundo "+t.toFixed(2).replace(".",","));
         if(project.id==="carla"){
           btn.dataset.caption=i===8?"Brand close":(i%2?"Graphics ":"Take ")+two(1+Math.floor(i/2));
-          btn.title=btn.dataset.caption+" · "+btn.title;
         }
-        btn.setAttribute("aria-label",btn.title);
+        const jump=()=>(btn.dataset.caption?site.translate(btn.dataset.caption)+" · ":"")+timeLabel();
+        site.attr(btn,"aria-label",jump);
+        site.attr(btn,"title",jump);
         const still=make("img","",btn);
         still.src=url(project.id+"-cut"+i);still.alt="";
         btn.onclick=()=>{seek(t);tick();};
@@ -244,7 +275,7 @@ function createProcess(motion) {
     playhead=make("div","needle",node);
     const scrub=make("input","scrub",node);
     scrub.type="range";scrub.min=0;scrub.max=project.duration;scrub.step=.01;scrub.value=0;
-    scrub.setAttribute("aria-label","Seek in "+project.name);
+    site.attr(scrub,"aria-label","Seek in "+project.name,"Avanzar o retroceder en "+project.name);
     scrub.oninput=()=>{seek(+scrub.value);tick();};
     const times=make("div","times",node);
     for(const t of [0,.25,.5,.75,1]) make("span","",times).textContent=stamp(t*project.duration);
@@ -289,7 +320,7 @@ function createProcess(motion) {
     audio.onerror=()=>{
       if(audition?.audio!==audio) return;
       stopSource();setSound(false);
-      setProse(boardMedia.querySelector(".source-title"),"Audio unavailable. Try again.");
+      site.prose(boardMedia.querySelector(".source-title"),"Audio unavailable. Try again.","No se ha podido reproducir el audio. Vuelve a intentarlo.");
     };
     if(!motion.allowed()) byId("motion-toggle").click();
     setSound(true);
@@ -300,22 +331,25 @@ function createProcess(motion) {
     const data=await voiceData;
     if(!node.isConnected) return;
     const title=make("div","source-title",node);
-    if(!data){setProse(title,"Audio unavailable. Reload to try again.");voiceData=null;return;}
-    title.textContent={voice:"Original dialogue",cuts:"10 dialogue cuts",clips:"Voice guides"}[mode];
-    make("span","",title).textContent=mode==="clips"?"Generated take ↘":"Play a track ↓";
+    if(!data){site.prose(title,"Audio unavailable. Reload to try again.","Audio no disponible. Recarga la página para volver a intentarlo.");voiceData=null;return;}
+    site.text(make("span","",title),{voice:"Original dialogue",cuts:"10 dialogue cuts",clips:"Voice guides"}[mode]);
+    site.text(make("span","",title),mode==="clips"?"Generated take ↘":"Play a track ↓");
     const list=make("div","source-list",node);
+    const snippets=["Carla!","Yes, but…","Say your company…","You went straight…","I went…","First…","And by law…","So before…","Of that €2,400…","How much…?"];
     function row(key,label,caption,interval){
+      const phrase=()=>mode==="cuts"?site.choose(label.slice(0,4)+snippets[Number(key.slice(3))-1],label):site.translate(label);
+      const detail=()=>mode==="voice"?site.choose(key==="voice1"?"“Carla! Is it true that…?”":"“Yes. But come here, look at this.”",caption):site.translate(caption);
       const btn=make("button","source-row",list);
       btn.style.setProperty("--i",list.childElementCount-1);
       btn.setAttribute("aria-pressed","false");
-      btn.setAttribute("aria-label","Play "+label+" — "+caption);
+      site.attr(btn,"aria-label",()=>site.choose("Play ","Escuchar ")+phrase()+" — "+detail());
       make("i","",btn).setAttribute("aria-hidden","true");
       const line=make("span","source-info",btn);
-      setProse(make("b","",line),label);
-      setProse(make("span","",line),caption);
+      site.prose(make("b","",line),phrase);
+      site.prose(make("span","",line),detail);
       const wave=make("span","source-wave",btn);
       waveform(wave,data[key].bars);
-      if(mode!=="cuts") make("span","seconds",btn).textContent=data[key].time.toFixed(1)+"s";
+      if(mode!=="cuts") site.text(make("span","seconds",btn),()=>data[key].time.toFixed(1).replace(".",site.choose(".",","))+"s");
       btn.onclick=()=>listen(btn,key,interval);
       return btn;
     }
@@ -335,16 +369,16 @@ function createProcess(motion) {
       const tag=make("span","take-tag",expand);
       const choose=i=>{
         const file="voice/raw"+(i+1)+".mp4";
-        tag.textContent="Take "+two(i+1);
-        expand.setAttribute("aria-label","Watch original take "+two(i+1));
-        expand.onclick=()=>inspect(file,"Original take "+two(i+1));
+        site.text(tag,"Take "+two(i+1));
+        site.attr(expand,"aria-label","Watch original take "+two(i+1),"Ver toma original "+two(i+1));
+        expand.onclick=()=>inspect(file,site.choose("Original take ","Toma original ")+two(i+1));
         raw.src=url(file);
         [...list.children].forEach((btn,j)=>btn.classList.toggle("selected",j===i));
       };
       guides.forEach((pair,i)=>{
         const interval=[cuts[pair[0]-1][0],cutEnd(pair.at(-1))];
         const btn=row("guide"+(i+1),pair.map(two).join(" + "),"Take "+two(i+1),interval);
-        if(i===0) make("span","listening",btn.querySelector(".source-info")).textContent="6.2s silent";
+        if(i===0) site.text(make("span","listening",btn.querySelector(".source-info")),"6.2s silent","6,2 s de silencio");
         btn.onclick=()=>{
           if(!btn.classList.contains("selected")) choose(i);
           listen(btn,"guide"+(i+1),interval,raw);
@@ -368,22 +402,22 @@ function createProcess(motion) {
     boardMedia.dataset.size=sources.length;
     sources.forEach((file,i)=>{
       const btn=make("button","sample",boardMedia);
-      const label=project.name+" / "+step[1]+(sources.length>1?" "+(i+1):"");
-      btn.setAttribute("aria-label","Expand "+label);
+      const label=()=>project.name+" / "+site.choose(step[1],step[3][1])+(sources.length>1?" "+(i+1):"");
+      site.attr(btn,"aria-label",()=>site.choose("Expand ","Ampliar ")+label());
       btn.style.setProperty("--i",i);
       const clip=file.endsWith(".mp4");
       const media=make(clip?"video":"img","",btn);
       if(clip) {
         media.muted=media.loop=media.playsInline=true;
         take.push(media);
-      } else media.alt=label;
+      } else site.attr(media,"alt",label);
       media.src=url(file);
       if(!clip && sources.length===1 && motion.allowed()){
         const shutter=make("span","shutter",btn);
         for(let i=0;i<3;i++) make("i","",shutter);
         shutter.lastChild.onanimationend=()=>shutter.remove();
       }
-      btn.onclick=()=>inspect(file,label);
+      btn.onclick=()=>inspect(file,label());
     });
   }
   function change(index) {
@@ -397,7 +431,7 @@ function createProcess(motion) {
       film.steps.forEach(([label],i)=>{
         const btn=make("button","",steps);
         make("sup","",btn).textContent=two(i+1);
-        make("span","",btn).textContent=label;
+        site.text(make("span","",btn),label,film.steps[i][3][0]);
         btn.onclick=()=>go(start+i);
       });
       stage.classList.toggle("wide",film.id==="red");
@@ -406,15 +440,19 @@ function createProcess(motion) {
       if(i===j) el.setAttribute("aria-current","step");
       else el.removeAttribute("aria-current");
     });
-    next.textContent=index===count-1?"Back to start ↑":j===film.steps.length-1?"Next film ↓":"Scroll ↓";
-    copy.firstElementChild.textContent=step[1];
-    setProse(copy.lastElementChild,step[2]);
-    range=step.slice(3,5);
+    const action=index===count-1?"Back to start ↑":j===film.steps.length-1?"Next film ↓":"Scroll ↓";
+    site.attr(next,"aria-label",action);
+    site.text(nextWide,action);
+    site.text(nextShort,index===count-1?"Start ↑":"Next ↓",
+      index===count-1?"Inicio ↑":j===film.steps.length-1?"Otro ↓":"Sigue ↓");
+    site.text(copy.firstElementChild,step[1],step[3][1]);
+    site.prose(copy.lastElementChild,step[2],step[3][2]);
+    range=step.slice(4,6);
     if(audition){stopSource();setSound(false);}
     stem?.pause();stem=null;
-    composeBoard(step[5]);
-    byId("phase").textContent=j===film.steps.length-1?"Final cut":"In the film";
-    preview.setAttribute("aria-label","Watch full film — "+film.name);
+    composeBoard(step[6]);
+    site.text(byId("phase"),j===film.steps.length-1?"Final cut":"In the film");
+    site.attr(preview,"aria-label","Watch full film — "+film.name,"Ver vídeo completo — "+film.name);
     video.poster=url(film.id==="carla" && j>=3 ? "carla-cut"+(j===3?1:0) : film.id+(j+1));
     if(switched) video.src=base+film.id+".mp4";
     seek(range[0]);

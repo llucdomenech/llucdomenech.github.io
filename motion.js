@@ -15,9 +15,9 @@ function createMotion(button) {
 
   function notify() {
     button.setAttribute("aria-pressed", String(paused));
-    button.setAttribute("aria-label", paused ? "Resume motion" : "Pause motion");
+    site.attr(button,"aria-label",paused ? "Resume motion" : "Pause motion");
     button.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
-    button.title = paused ? "Resume motion" : "Pause motion";
+    site.attr(button,"title",paused ? "Resume motion" : "Pause motion");
     document.documentElement.toggleAttribute("data-motion-paused", paused);
     for (const listener of listeners) listener();
   }
@@ -59,8 +59,9 @@ function createInlinePlayback(motion) {
   function updateControls() {
     for (const control of controls) {
       control.setAttribute("aria-pressed", String(wanted && !blocked));
-      control.title = wanted && !blocked ? "Mute" : "Enable sound";
-      control.setAttribute("aria-label", control.title);
+      const label=wanted && !blocked ? "Mute" : "Enable sound";
+      site.attr(control,"title",label);
+      site.attr(control,"aria-label",label);
     }
   }
   function setSound(on) {
@@ -143,7 +144,7 @@ function createInlinePlayback(motion) {
     video.loop = video.playsInline = true;
     video.preload = "none";
     if (poster) video.poster = poster;
-    video.setAttribute("aria-label", title);
+    site.attr(video,"aria-label",title);
     video.addEventListener("loadedmetadata", () => {
       if (!video.hidden && video.videoHeight) host.style.setProperty("--ratio",video.videoWidth/video.videoHeight);
     });

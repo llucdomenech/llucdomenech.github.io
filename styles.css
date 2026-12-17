@@ -512,3 +512,23 @@ html:has(.screening[open]){overflow:hidden}
 
 /* Deep links from Talk should clear the sticky collection header. */
 .category-card[id],.category-group[id]{scroll-margin-top:12svh}
+
+/* Bilingual controls use the same contrast and accent as the menu. */
+.navigation{display:flex;align-items:center;gap:6px}
+.languages{box-shadow:0 0 0 1px #ffffff38;display:flex;align-items:center;background:#050505;color:#fff;border-radius:3px;padding:3px;height:clamp(31px,2.58vw,55px)}
+.languages button{height:100%;min-width:2.55em;font-size:clamp(12px,.88vw,18px);font-weight:600;letter-spacing:0;border-radius:2px}
+.languages button[aria-pressed=true]{color:#050505;background:var(--yellow)}
+.languages button[aria-pressed=false]:hover{text-decoration:underline;text-underline-offset:.2em}
+.languages button:focus-visible{outline-offset:0}
+html[lang=es] .kinetic:nth-child(2){font-size:9.1vw}
+html[lang=es] .kinetic:last-child{justify-content:start}
+html[lang=es] .kinetic:last-child span{margin-left:auto}
+html[lang=es] .category-head h1{font-size:min(11vw,17svh)}
+html[lang=es] [data-page="architecture"] .category-head h1{font-size:min(9.2vw,15svh)}
+@media(max-width:700px){
+  html[lang=es] .category-head h1{font-size:13vw}
+  html[lang=es] [data-page="architecture"] .category-head h1{font-size:10.4vw}
+  html[lang=es] .category-links{font-size:clamp(10px,3.15vw,15px)}
+  html[lang=es] .category-next{font-size:10.5vw}
+  .languages button{min-width:34px}
+}

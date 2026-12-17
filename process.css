@@ -151,7 +151,7 @@ html:has(#inspect[open]){overflow:hidden}
 .speech{container-type:size;grid-template-rows:auto minmax(0,1fr);gap:1.5cqw;transform:none}
 #board:has(.speech){container-type:inline-size}
 .source-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:clamp(10px,2.4cqw,20px);font-weight:550;text-transform:uppercase;letter-spacing:-.02em;border-bottom:1px solid;padding-bottom:1.3cqw}
-.source-title span{font-weight:425;text-transform:none}
+.source-title span:last-child{font-weight:425;text-transform:none}
 .source-list{display:grid;grid-auto-rows:1fr;gap:1.2cqw;min-height:0}
 .source-row{display:grid;position:relative;grid-template-columns:4cqw minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);align-items:center;text-align:left;background:#f2f2ef;padding:2.5cqw;gap:1.5cqw;min-height:0;animation:open-sheet .48s calc(var(--i)*40ms) var(--ease) backwards}
 .source-row:hover,.source-row.selected{background:#e8e8e4}
@@ -179,3 +179,17 @@ html:has(#inspect[open]){overflow:hidden}
 @keyframes guide-flow{from{transform:translateX(-.6cqw)}to{transform:translateX(.6cqw)}}
 .raw-take{--i:1}
 .take-tag{position:absolute;left:0;bottom:0;padding:.3em .6em;background:var(--yellow);font-weight:510}
+/* Keep the step controls clear of the language selector. */
+[data-page="process"] .languages{position:fixed;right:calc(var(--edge) + clamp(62px,6.35vw,126px) + 1vw);top:2.7svh}
+@media (max-width:760px) and (orientation:portrait){
+  .studio h1{font-size:min(10.3vw,7.2svh)}
+  #steps button{font-size:min(3vw,15px)}
+  .advance{padding-right:16vw}
+}
+#next-stage .short-label{display:none}
+@media (max-width:440px) and (orientation:portrait){
+  #next-stage{padding:.65em .35em;white-space:nowrap}
+  #next-stage .long-label{display:none}
+  #next-stage .short-label{display:inline}
+  .advance{padding-right:56px}
+}

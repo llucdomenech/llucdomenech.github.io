@@ -67,16 +67,16 @@ function buildCategory(root,page) {
   const groups=categoryGroups(page);
   const header=root.querySelector("header");
   const links=make("nav","category-links",header);
-  links.setAttribute("aria-label","Collections");
+  site.attr(links,"aria-label","Collections");
   for(const [id,title] of Object.entries(categories)) {
     const link=make("a","",links);
     link.href=id+".html";
-    link.textContent=title;
+    site.text(link,title);
     if(id===page) link.setAttribute("aria-current","page");
   }
   const viewer=make("dialog","screening",document.body);
   const close=make("button","",viewer);
-  close.textContent="Close ×";
+  site.text(close,"Close ×");
   close.onclick=()=>viewer.close();
   const player=make("video","",viewer);
   player.controls=player.playsInline=true;
@@ -106,17 +106,17 @@ function buildCategory(root,page) {
     player.play().catch(()=>{}); // Native controls remain available.
   }
   const jump=page==="sessions" && make("nav","shoot-links",root);
-  if(jump) jump.setAttribute("aria-label","Sessions");
+  if(jump) site.attr(jump,"aria-label","Sessions");
   let number=0;
   for(const {layout,assets,title,id} of groups) {
     const section=make(title?"section":"div","category-group "+layout,root);
     if(id) section.id=id;
     if(title) {
-      section.setAttribute("aria-label",title);
+      site.attr(section,"aria-label",title);
       if(jump) {
         const link=make("a","",jump);
         link.href="#"+id;
-        link.textContent=title+" ↓";
+        site.text(link,()=>site.translate(title)+" ↓");
       }
     }
     const grid=make("div","category-grid",section);
@@ -128,14 +128,14 @@ function buildCategory(root,page) {
       const host=make(isFilm?"button":"div","category-media",card);
       host.style.setProperty("--ratio",asset.ratio || (layout==="spaces"?3/2:id==="pisa"?2/3:3/4));
       if(isFilm) {
-        host.setAttribute("aria-label","Watch "+label);
+        site.attr(host,"aria-label",()=>site.choose("Watch ","Ver ")+site.translate(label));
         const clip=playback.attach(host,asset.src,label,asset.poster);
         clip.classList.add("with-poster");
         clip.addEventListener("playing",schedule);
-        host.onclick=()=>screen(asset,label,host);
+        host.onclick=()=>screen(asset,site.translate(label),host);
       } else {
         const img=make("img","",host);
-        img.alt=title ? title+" — "+asset.label : asset.label;
+        site.attr(img,"alt",()=>[title,asset.label].filter(Boolean).map(s=>site.translate(s)).join(" — "));
         img.loading="lazy";
         img.decoding="async";
         img.src=asset.src;
@@ -143,7 +143,7 @@ function buildCategory(root,page) {
       if(asset.title) {
         const caption=make("figcaption","",card);
         make("span","",caption).textContent=String(++number).padStart(2,"0");
-        make("strong","",caption).textContent=asset.title;
+        site.text(make("strong","",caption),asset.title);
       }
     }
   }
@@ -151,5 +151,5 @@ function buildCategory(root,page) {
   const next=ids[ids.indexOf(page)+1];
   const end=make("a","category-next",root);
   end.href=(next||"index")+".html";
-  end.textContent=(categories[next]||"Home")+" ↗";
+  site.text(end,()=>site.translate(categories[next]||"Home")+" ↗");
 }
