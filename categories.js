@@ -5,15 +5,15 @@ function categoryGroups(page) {
   const item=slug=>collection.find(project=>project.slug===slug);
   const media=id=>projects.get(id).media;
   const film=({film,poster,title,slug},ratio=9/16)=>({...film,poster,title,ratio,id:slug==="sequence-01"?"gta-wild":slug});
-  const opening=(file,title,ratio)=>({
-    id:file,type:"video",src:"assets/media/"+file+".mp4",poster:"assets/opening/"+file+".jpg",title,ratio
+  const opening=(file,title,ratio,version="")=>({
+    id:file,type:"video",src:"assets/media/"+file+".mp4"+version,poster:"assets/opening/"+file+".jpg"+version,title,ratio
   });
   const group=(layout,assets,title="",id="")=>({layout,assets,title,id});
   switch(page) {
     case "films":
       return [
         group("portraits",["wild-technologic","bicifocus","roadstar"].map(slug=>film(item(slug)))),
-        group("cinema",[opening("wild-skate","Wild — NOC*FFEE Skate",4/3)]),
+        group("cinema",[opening("wild-skate","Wild — NOC*FFEE Skate",4/3,"?v=2")]),
         group("portraits",["sequence-01","the-next-human"]
           .map(slug=>film(item(slug))).concat(opening("wild-nocoffee","Wild — NOC*FFEE",3/4))),
         group("pair",item("mountain-films").scenes.map(scene=>film(scene)),"Mountain Films","mountain")
