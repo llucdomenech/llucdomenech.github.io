@@ -12,6 +12,8 @@ signatureButton.addEventListener("click",()=>{
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const films = document.querySelector(".opening-films");
 const clips = [...films.querySelectorAll("video")];
+const skate = document.querySelector(".skate");
+const skateFilm = skate.querySelector("video");
 const mountains = document.querySelector(".mountains");
 const mountainClips = [...mountains.querySelectorAll("video")];
 const pisa = document.querySelector(".pisa");
@@ -114,7 +116,7 @@ const scenes = wildScenes.map((scene,i)=>{
   return {card,video,ratio:scene.ratio,side:i%2,offset:Math.random(),size:Math.random(),
     gap:.07+Math.random()*.11,tilt:Math.random()*12-6,visible:false};
 });
-const zoomable = [...clips, ...mountainClips, pisaFilm, cafeFilm,playerFilm,roadstarFilm,
+const zoomable = [...clips, skateFilm, ...mountainClips, pisaFilm, cafeFilm,playerFilm,roadstarFilm,
   ...closing.flatMap(panel=>panel.videos),...scenes.map(scene=>scene.video)];
 const landing = films.closest(".landing");
 const copy = landing.querySelector(".landing-copy");
@@ -214,7 +216,8 @@ let frame = 0, last = 0, x = .5, y = .5, targetX = x, targetY = y;
 // One reversible timeline. A second gesture during the turn queues the entrance.
 const spin = 1060, slide = 860, stagger = 170;
 const group = spin + slide + stagger*(clips.length-1);
-const featureStop = group + 1040;
+const skateStop = group + 1040;
+const featureStop = skateStop + 1040;
 const photosStop = featureStop + 920;
 const roadStop = photosStop + 1100;
 const roadFocus = roadStop + 810;
@@ -230,9 +233,9 @@ const cafeDelay = 380, cafeSlide = 820;
 const cafeDelays = [0,90,310,145,200,365,255];
 const cafeStop = pisaStop + cafeDelay + cafeSlide + Math.max(...cafeDelays);
 const streamStop = cafeStop + 1160;
-const stops = [0,spin,group,featureStop,photosStop,roadStop,roadFocus,mountainStop,pisaStop,cafeStop,streamStop];
+const stops = [0,spin,group,skateStop,featureStop,photosStop,roadStop,roadFocus,mountainStop,pisaStop,cafeStop,streamStop];
 let stage = 0, time = 0, drawn = -1;
-let small, rise, featureShift, signatureShift, playerShift, roadstarShift, photoTravel, cafeOffsets, driveScale, driveShift;
+let small, rise, skateShift, featureShift, signatureShift, playerShift, roadstarShift, photoTravel, cafeOffsets, driveScale, driveShift;
 let scrollTarget = 0, scrollLimit = 0, streamHeight = 1, streamShift = 0;
 function measureScenes(signatureTop,signatureHeight) {
   // Reserve a strip for the signature when the two columns become one.
@@ -401,8 +404,9 @@ function measure() {
   const contactTop = signatureBottom + innerHeight*.025;
   contactShift = Math.min(0,copy.offsetTop-contactLink.offsetHeight-contactTop);
   contactLink.style.setProperty("--contact-top",(contactTop+contactShift)+"px");
-  const playerCard = playerFilm.parentElement;
-  playerShift = playerCard.offsetTop + playerCard.offsetHeight + innerHeight*.025 - signatureTop;
+  const belowFilm = card => card.offsetTop + card.offsetHeight + innerHeight*.025 - signatureTop;
+  skateShift = belowFilm(skateFilm.parentElement);
+  playerShift = belowFilm(playerFilm.parentElement);
   roadstarShift = roadstarFilm.parentElement.offsetHeight + innerHeight*.05 - signatureTop;
   // Centre the film on its own, keeping the signature just below the frame.
   const gap = innerHeight*.025;
@@ -464,7 +468,8 @@ function advance(direction) {
   if (stops[stage] === cafeStop) {
     for (const {video} of scenes.slice(0,4)) video.preload = "metadata";
   }
-  if (stops[stage] === group) animation.preload = "metadata";
+  if (stops[stage] === group) skateFilm.preload = "metadata";
+  if (stops[stage] === skateStop) animation.preload = "metadata";
   if (stops[stage] === photosStop) drive.preload = "auto";
   if (stops[stage] === mountainStop) pisaFilm.preload = "metadata";
   if (stops[stage] === pisaStop) cafeFilm.preload = "metadata";
@@ -492,7 +497,7 @@ function syncPlayback(force = false) {
     if (animation.paused) playFeature(soundWanted());
   } else {
     if (!animation.paused) animation.pause();
-    if ((time <= group || time >= roadStop) && animation.currentTime > 0) animation.currentTime = 0;
+    if ((time <= skateStop || time >= roadStop) && animation.currentTime > 0) animation.currentTime = 0;
   }
   const roadHidden = time >= roadEnd;
   if (time >= roadStop && time <= roadFocus && !document.hidden) {
@@ -503,7 +508,7 @@ function syncPlayback(force = false) {
   }
   // The group keeps moving during its exit. On return, wait for the cards
   // to come back into view before starting them again.
-  const resume = group + (featureStop-group)*.3;
+  const resume = group + (skateStop-group)*.3;
   function syncClip(video,start,playAt,leaveAt,hideAt) {
     const visible = time >= playAt && time <= leaveAt;
     const hidden = time <= start || time >= hideAt;
@@ -525,8 +530,9 @@ function syncPlayback(force = false) {
   }
   clips.forEach((video,i)=>{
     const start = spin + i*stagger;
-    syncClip(video,start,start + slide*.7,resume,featureStop);
+    syncClip(video,start,start + slide*.7,resume,skateStop);
   });
+  syncClip(skateFilm,group,skateStop,skateStop,featureStop);
   mountainClips.forEach((video,i)=>{
     const start = roadFocus + mountainDelay + i*mountainStagger;
     syncClip(video,start,start + mountainSlide*.78,mountainStop + mountainExit*.4,mountainStop + mountainExit);
@@ -750,7 +756,7 @@ function composeScenes() {
 function compose() {
   if (drawn === time) return;
   const enter = time-spin;
-  films.style.visibility = enter > 0 && time < featureStop ? "visible" : "hidden";
+  films.style.visibility = enter > 0 && time < skateStop ? "visible" : "hidden";
   syncPlayback();
   if (time > cafeStop || drawn > cafeStop || drawn < 0) composeScenes();
   if (time > streamStop && drawn >= streamStop) { drawn = time; return; }
@@ -759,19 +765,24 @@ function compose() {
   if (time > mountainStop || drawn > mountainStop || drawn < 0) composePisa();
   if (time > pisaStop || drawn > pisaStop || drawn < 0) composeCafe();
   if (time > group || drawn > group || drawn < 0) {
-    const phase = (time-group)/(featureStop-group);
-    const progress = smooth(phase);
+    const skateEntry = smooth((time-group)/(skateStop-group));
+    const progress = smooth((time-skateStop)/(featureStop-skateStop));
+    const turn = 1-skateEntry-progress;
+    skate.inert = time !== skateStop;
+    skate.style.visibility = time > group && time < featureStop ? "visible" : "hidden";
+    skateFilm.parentElement.style.transform = turn === 0 ? "none" :
+      `translate3d(0,${turn*106}dvh,0) perspective(1300px) rotateX(${-30*turn}deg) scale(${1-.18*Math.abs(turn)})`;
     const photosPhase = clamp((time-featureStop)/(photosStop-featureStop));
     const centred = progress * (1-smooth(photosPhase));
     const roadPhase = clamp((time-photosStop)/(roadStop-photosStop));
     const exit = smooth(roadPhase/.84);
     const tilt = Math.sin((progress-exit)*Math.PI);
     feature.inert = time < featureStop || time > photosStop;
-    feature.style.visibility = time > group && exit < 1 ? "visible" : "hidden";
-    films.style.transform = progress ? `translate3d(0,${-100*progress}dvh,0) scale(${1-.06*tilt})` : "";
+    feature.style.visibility = time > skateStop && exit < 1 ? "visible" : "hidden";
+    films.style.transform = skateEntry ? `translate3d(0,${-100*skateEntry}dvh,0) scale(${1-.06*Math.sin(skateEntry*Math.PI)})` : "";
     feature.style.transform = `translate3d(0,calc(${100*(1-progress)}dvh + ${centred*featureShift}px - ${exit*110}%),0)
       perspective(1600px) rotateX(${-9*tilt}deg) scale(${1-.06*tilt})`;
-    heading.style.transform = `translateY(${rise+centred*signatureShift}px) scale(${small})`;
+    heading.style.transform = `translateY(${rise+skateEntry*(1-progress)*skateShift+centred*signatureShift}px) scale(${small})`;
     roadtrip.style.visibility = photosPhase > 0 && time < roadEnd ? "visible" : "hidden";
     roadtrip.classList.toggle("rising",roadPhase > 0);
     stills.forEach((photo,i)=>{
@@ -881,7 +892,7 @@ window.addEventListener("wheel",event=>{
     const target = stops[stage];
     // Let each Road Trip beat settle before another wheel burst can skip it.
     // A turn in the opposite direction can still reverse the movement.
-    if (((target >= featureStop && target <= roadStop) || target === pisaStop) && (target-time)*direction > 0) return;
+    if (((target >= skateStop && target <= roadStop) || target === pisaStop) && (target-time)*direction > 0) return;
     advance(direction);
   }
 },{passive:false});
