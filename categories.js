@@ -22,12 +22,13 @@ function categoryGroups(page) {
       const [cover,cat]=media("motion-studies");
       return [
         group("cinema",[
+          opening("wild-tenis","Wild — Tenis",16/9),
           opening("la-hora-roja","La hora roja",16/9),
           film(item("player-config"),16/9)
         ]),
         group("pair",[
           {...cat,id:"character-study",poster:cover.src,title:"Character Study",ratio:9/16},
-          opening("cruz-dia-0","Cruz — Día 0",480/854)
+          opening("hola-manu","Hola, soy Manu",9/16)
         ])
       ];
     }
@@ -129,6 +130,7 @@ function buildCategory(root,page) {
       const label=asset.title || asset.description || title || asset.label;
       const host=make(isFilm?"button":"div","category-media",card);
       host.style.setProperty("--ratio",asset.ratio || (layout==="spaces"?3/2:id==="pisa"?2/3:3/4));
+      if(asset.id==="hola-manu") host.id="cruz-dia-0"; // Preserve links to the previous cut.
       if(isFilm) {
         site.attr(host,"aria-label",()=>site.choose("Watch ","Ver ")+site.translate(label));
         const clip=playback.attach(host,asset.src,label,asset.poster);

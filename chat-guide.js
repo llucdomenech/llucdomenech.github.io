@@ -15,10 +15,11 @@ export const destinations={
   pisa:["Pisa Sporting Club","sessions.html#pisa"],
   cafe:["City Café","sessions.html#city-cafe"],
   animation:["Animation","animation.html"],
+  tennis:["Wild — Tenis","animation.html#wild-tenis"],
   chase:["La hora roja","animation.html#la-hora-roja"],
   player:["Player Config","animation.html#player-config"],
   cat:["Character Study","animation.html#character-study"],
-  cruz:["Cruz — Día 0","animation.html#cruz-dia-0"],
+  cruz:["Hola, soy Manu","animation.html#hola-manu"],
   architecture:["Architecture","architecture.html"],
   comparison:["Blender","architecture.html#comparison"],
   avatars:["Avatars","avatars.html"],
@@ -39,7 +40,7 @@ export const gallerySources={
   wildTechnologic:["snow"], bicifocus:["bike"], downhillPOV:["mountain","video","Downhill POV"],
   alpineChess:["mountain","video","Alpine Chess"], roadstar:["roadstar"], gtaWild:["gta"],
   nextHuman:["human"], wildNocoffee:["nocoffee"],
-  laHoraRoja:["chase"], playerConfig:["player"], characterStudy:["cat"], cruzDia0:["cruz"],
+  wildTenis:["tennis"], laHoraRoja:["chase"], playerConfig:["player"], characterStudy:["cat"], holaManu:["cruz"],
   cityCafeFilm:["cafe","video"], cityCafePhotos:["cafe","image"],
   roadTripFilm:["road","video"], roadTripPhotos:["road","image"],
   pisaFilm:["pisa","video"], pisaPhotos:["pisa","image"], desertPhotos:["desert","image"],
@@ -67,8 +68,8 @@ const projectNames={
     mountain:/downhill pov|alpine chess|mountain films/,
     bike:/\bbicifocus\b/,gta:/\bgta wild\b/,snow:/wild technologic/,roadstar:/\broadstar\b/,
     human:/the next human/,nocoffee:/noc\*?ffee|nocoffee/,road:/road ?trip/,
-    desert:/\bdesert\b|\bdesierto\b/,cafe:/city caf|cafe city/,pisa:/\bpisa\b/,cruz:/cruz\s*[—–-]?\s*dia 0/,
-    chase:/la hora roja/,cat:/character study/,player:/player config/
+    desert:/\bdesert\b|\bdesierto\b/,cafe:/city caf|cafe city/,pisa:/\bpisa\b/,cruz:/\bmanu\b|cruz\s*[—–-]?\s*dia 0/,
+    tennis:/\btennis\b|\btenis\b|テニス|网球/,chase:/la hora roja/,cat:/character study/,player:/player config/
 };
 
 export function projectMentions(text){

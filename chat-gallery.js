@@ -1,4 +1,4 @@
-import {clean,destinations,gallerySources,projectMentions} from "./chat-guide.js";
+import {clean,destinations,gallerySources,projectMentions} from "./chat-guide.js?v=6";
 
 const two=n=>String(n).padStart(2,"0");
 const words={
@@ -24,7 +24,7 @@ export function galleryLibrary(groups){
   }
   media.mountain=films.filter(a=>["alpine-chess","downhill"].includes(a.id)).map(a=>entry("mountain",a));
   media.films=[...media.snow,...media.bike,...media.roadstar];
-  media.animation=[...media.chase,...media.player,...media.cat,...media.cruz];
+  media.animation=[...media.tennis,...media.chase,...media.player,...media.cat,...media.cruz];
   for(const group of groups("sessions")){
     const id=Object.keys(destinations).find(key=>destinations[key][1]==="sessions.html#"+group.id);
     let still=0;
@@ -115,6 +115,7 @@ const replayAliases={
   alpineChess:["ajedrez","ajedrez en la montana","escacs","chess"],
   wildTechnologic:["nieve","snow","snowboard","neu"],bicifocus:["bici urbana","bici de ciudad"],
   hotelFlight:["vuelo del hotel","hotel","hotel flight"],blenderComparison:["comparativa","blender"],
+  wildTenis:["tenis","tennis"],holaManu:["manu","cruz"],
   laHoraRoja:["animales","persecucion de animales"],playerConfig:["futbolista"]
 };
 export function replayChoice(q,shown,lastBatch,previous){
