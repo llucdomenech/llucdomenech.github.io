@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="portfolio-static" content="true">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Lluc Domenech</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="language.js?v=5"></script>
+  <style>
+    html[lang=en] [lang=es],html[lang=es] [lang=en]{display:none}
+    main{max-width:38rem;margin:0 auto;padding:clamp(32px,10svh,124px) 6vw;box-sizing:content-box}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8svh}
+    img{width:128px}
+    h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.06em;line-height:1}
+    p{margin:1em 0;line-height:1.45;font-size:clamp(16px,2vw,20px)}
+    #status{font-weight:650;margin-top:2em}
+    button{padding:12px 18px;font-weight:600;background:var(--yellow)}
+    a{text-decoration:underline;text-underline-offset:.2em}
+    button:disabled{display:none}
+    footer{position:static;color:var(--black);mix-blend-mode:normal;margin-top:3rem;font-size:14px}
+  </style>
+</head>
+<body data-page="privacy">
+  <main>
+    <header><img src="assets/llukis.svg" alt="Llukis"><a id="back" href="/"><span lang="es">Volver al portfolio</span><span lang="en">Back to portfolio</span> ↗</a></header>
+    <h1><span lang="es">Privacidad</span><span lang="en">Privacy</span></h1>
+    <div lang="es">
+      <p>Uso Umami para saber cuántas personas visitan mi portfolio y qué páginas ven.</p>
+      <p>Las estadísticas incluyen la hora, el idioma de la web, la ubicación aproximada y, cuando está disponible, el sitio de procedencia.<br>El contador no utiliza cookies de seguimiento ni recibe tus mensajes del chat.</p>
+      <p>Puedes excluir este navegador de las estadísticas.<br>La preferencia se guarda aquí y se pierde si borras los datos del sitio.</p>
+    </div>
+    <div lang="en">
+      <p>I use Umami to see how many people visit my portfolio and which pages they view.</p>
+      <p>Stats include the time of your visit, site language, approximate location and, when available, the referring site.<br>The counter uses no tracking cookies and never receives your chat messages.</p>
+      <p>You can exclude this browser from the stats.<br>Your preference stays in this browser until you clear the site’s data.</p>
+    </div>
+    <p id="status" role="status"></p>
+    <button id="preference" type="button" disabled></button>
+    <footer><a href="https://umami.is/privacy" rel="noreferrer">Umami ↗</a><a href="mailto:llucdc20@gmail.com">Lluc Domenech ↗</a></footer>
+  </main>
+  <script src="visits.js?v=1"></script>
+</body>
+</html>
