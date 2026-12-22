@@ -30,7 +30,7 @@ const chatCopy={
     thanks:"You’re welcome!",thinking:"Thinking…",
     request:"Request a reply",field:"Your phone or email",note:"What should Lluc know? (optional)",
     draft:"Open email draft",manual:"Send the draft from your email app to reach Lluc.",
-    send:"Send to Lluc",notice:"When you send, Lluc will receive your contact details, note, the full chat and the examples shown at llucdc20@gmail.com.",
+    send:"Send to Lluc",notice:"When you send, Lluc’s assistant will receive your contact details, note, the full chat and the examples shown at llukis@dotmail.com.",
     cancel:"Cancel",invalid:"Enter a valid phone number or email.",done:"Your request was sent to Lluc.",
     error:"The request couldn’t be confirmed. You can email Lluc directly.",placeholder:"Ask a question…"
   },
@@ -61,7 +61,7 @@ const chatCopy={
     unavailable:"Je ne peux pas répondre pour le moment. Réessaie dans un instant ou écris directement à Lluc.",
     request:"Être recontacté",field:"Téléphone ou e-mail",note:"Message pour Lluc (facultatif)",
     draft:"Ouvrir le brouillon",manual:"Envoie le brouillon depuis ton application de messagerie.",
-    send:"Envoyer à Lluc",notice:"Lluc recevra tes coordonnées, ton message, la conversation complète et les exemples présentés à llucdc20@gmail.com.",
+    send:"Envoyer à Lluc",notice:"L’assistant de Lluc recevra tes coordonnées, ton message, la conversation complète et les exemples présentés à llukis@dotmail.com.",
     cancel:"Annuler",invalid:"Indique un numéro ou un e-mail valide.",done:"Ta demande a été envoyée à Lluc.",
     error:"Impossible de confirmer l’envoi. Tu peux écrire directement à Lluc.",placeholder:"Pose une question…"
   },
@@ -93,7 +93,7 @@ const chatCopy={
     thanks:"¡De nada!",thinking:"Pensando…",
     request:"Que me contacte",field:"Tu teléfono o correo",note:"¿Qué quieres contarle a Lluc? (opcional)",
     draft:"Abrir borrador",manual:"Envía el borrador desde tu aplicación de correo para que le llegue a Lluc.",
-    send:"Enviar a Lluc",notice:"Al enviar, Lluc recibirá tus datos de contacto, tu mensaje, la conversación completa y los ejemplos mostrados en llucdc20@gmail.com.",
+    send:"Enviar a Lluc",notice:"Al enviar, el asistente de Lluc recibirá tus datos de contacto, tu mensaje, la conversación completa y los ejemplos mostrados en llukis@dotmail.com.",
     cancel:"Cancelar",invalid:"Introduce un teléfono o correo válido.",done:"Tu solicitud se ha enviado a Lluc.",
     error:"No se ha podido confirmar el envío. Puedes escribirle directamente.",placeholder:"Escribe tu mensaje…"
   },
@@ -125,7 +125,7 @@ const chatCopy={
     thanks:"De res!",thinking:"Pensant…",
     request:"Que em contacti",field:"El teu telèfon o correu",note:"Què vols dir a en Lluc? (opcional)",
     draft:"Obre l’esborrany",manual:"Envia l’esborrany des del teu correu perquè arribi a en Lluc.",
-    send:"Envia-ho a en Lluc",notice:"En enviar, en Lluc rebrà les teves dades de contacte, el missatge, la conversa sencera i els exemples mostrats a llucdc20@gmail.com.",
+    send:"Envia-ho a en Lluc",notice:"En enviar, l’assistent d’en Lluc rebrà les teves dades de contacte, el missatge, la conversa sencera i els exemples mostrats a llukis@dotmail.com.",
     cancel:"Cancel·la",invalid:"Introdueix un telèfon o correu vàlid.",done:"S’ha enviat la teva petició a en Lluc.",
     error:"No s’ha pogut confirmar l’enviament. Pots escriure-li directament.",placeholder:"Escriu el teu missatge…"
   },
@@ -154,7 +154,7 @@ const chatCopy={
     contact:"你可以直接联系 Lluc，也可以留下电话或邮箱让他回复。",phone:"Lluc 的联系电话是 +34 664 292 535。",
     thanks:"不客气！",thinking:"思考中…",
     request:"请联系我",field:"你的电话或邮箱",note:"给 Lluc 留言（选填）",draft:"打开邮件草稿",manual:"请在邮件应用中发送草稿，Lluc 才能收到。",
-    send:"发送给 Lluc",notice:"发送后，Lluc 会在 llucdc20@gmail.com 收到你的联系方式、留言、完整聊天记录和展示的作品。",cancel:"取消",invalid:"请输入有效的电话或邮箱。",
+    send:"发送给 Lluc",notice:"发送后，Lluc 的助理会在 llukis@dotmail.com 收到你的联系方式、留言、完整聊天记录和展示的作品。",cancel:"取消",invalid:"请输入有效的电话或邮箱。",
     done:"你的请求已发送给 Lluc。",error:"未能确认发送成功。你可以直接发邮件给 Lluc。",placeholder:"输入你的问题…"
   },
   ja:{
@@ -185,7 +185,7 @@ const chatCopy={
     thanks:"どういたしまして！",thinking:"考え中…",
     request:"折り返しを希望",field:"電話番号またはメールアドレス",note:"Lluc へのメッセージ（任意）",
     draft:"メールの下書きを開く",manual:"メールアプリで下書きを送信すると Lluc に届きます。",
-    send:"Lluc に送信",notice:"送信すると、連絡先、メッセージ、会話の全文、紹介した作品が Lluc（llucdc20@gmail.com）に届きます。",cancel:"キャンセル",
+    send:"Lluc に送信",notice:"送信すると、連絡先、メッセージ、会話の全文、紹介した作品が Lluc のアシスタント（llukis@dotmail.com）に届きます。",cancel:"キャンセル",
     invalid:"正しい電話番号かメールアドレスを入力してください。",done:"Lluc にリクエストを送信しました。",
     error:"送信を確認できませんでした。Lluc に直接メールを送れます。",placeholder:"質問を入力…"
   }

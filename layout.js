@@ -61,7 +61,7 @@ document.body.insertAdjacentHTML("beforeend",`
       ${Object.entries(categories).map(([id,name])=>`<a href="${id}.html">${name}</a>`).join("")}
       <a href="process.html">Process</a>
       <a href="about.html">About</a><a href="index.html#talk" data-talk>Talk</a>
-      <a data-enquiry href="mailto:llucdc20@gmail.com">Email Lluc ↗</a>
+      <a data-enquiry href="mailto:llukis@dotmail.com?subject=Portfolio%20%C2%B7%20Solicitud%20de%20contacto">Email Lluc ↗</a>
     </nav>
   </div>
 `);
@@ -128,7 +128,7 @@ for(const node of document.querySelectorAll("[aria-label]:not([lang]),[alt]:not(
 for(const node of document.querySelectorAll("#menu a,.category-head h1,.studio h1,.watch,#inspect button,.bio h2,.bio .tag,#chat-launch span:first-of-type,#chat-title,#chat header>span")){
   site.text(node,node.textContent);
 }
-const enquiryURL="mailto:llucdc20@gmail.com?subject="+encodeURIComponent("Portfolio · Solicitud de contacto");
+const enquiryURL="mailto:llukis@dotmail.com?subject="+encodeURIComponent("Portfolio · Solicitud de contacto");
 site.text(menu.querySelector("[data-enquiry]"),"Email Lluc ↗","Escribir a Lluc ↗");
 for(const link of document.querySelectorAll("[data-enquiry],.landing-contact")) link.href=enquiryURL;
 const descriptions={
