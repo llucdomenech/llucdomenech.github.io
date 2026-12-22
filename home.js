@@ -380,7 +380,9 @@ function measureClosing(signatureTop,signatureHeight) {
   arrange(architecture,[[16/9]],0);
   arrange(villas,[[9/8,9/16]],0);
   arrange(interview,[[9/16]],0);
-  const portraitRows = portrait ? [4,3,4] : [6,5];
+  const count = avatars.items.length;
+  const outer = Math.round(count/3);
+  const portraitRows = portrait ? [outer,count-2*outer,outer] : [Math.ceil(count/2),Math.floor(count/2)];
   arrange(avatars,portraitRows.map(n=>Array(n).fill(portrait ? .61 : .69)),portrait ? 2 : 0);
   for (const panel of galleries) measurePrints(panel,w,h,signatureTop,signatureHeight);
 }

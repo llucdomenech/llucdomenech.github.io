@@ -48,7 +48,7 @@ export const gallerySources={
   blenderComparison:["comparison","video","Blender / Villa"], villaTour:["comparison","video","Villa"],
   forestVilla:["architecture","video","Villa"], villaPhotos:["architecture","image","Villa"],
   ...Object.fromEntries(["Podcast","Carla","Host","Creative","Athlete","Fighter","Italian","Runner",
-    "Traveller","AI Influencer Content","Charito 01","Charito 02"].map(title=>[title.replaceAll(" ",""),["avatars","video",title]])),
+    "Traveller","AI Influencer Content","Charito 01","Charito 02","Charito 03","Charito 04"].map(title=>[title.replaceAll(" ",""),["avatars","video",title]])),
   ...Object.fromEntries(["snowProcess","bikeProduct","bikeProcess","chaseProcess","carlaProcess",
     "carlaCuts","carlaClips","carlaEdit"].map(key=>[key,[key]]))
 };

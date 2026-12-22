@@ -84,8 +84,15 @@ function buildPortfolio() {
   const avatars=catalog.projects.filter(p=>p.category==="Avatars")
     .sort((a,b)=>Number(b.id==="avatar-creative")-Number(a.id==="avatar-creative"))
     .map(p=>entry(p.id,p.title,"Avatar",cover(p),[leadAsset(p)]));
-  for(const [id,title] of [["host","Host"],["charito-01","Charito 01"],["charito-02","Charito 02"],["carla","Carla"]]) {
-    const path="assets/avatars/"+id;
+  for(const [id,title,file=id] of [
+    ["host","Host"],
+    ["charito-01","Charito 01","carla-11-post"],
+    ["charito-02","Charito 02","carla-14-post"],
+    ["carla","Carla","carla-15-post"],
+    ["charito-03","Charito 03","carla-17-post"],
+    ["charito-04","Charito 04","carla-18-post"]
+  ]) {
+    const path="assets/avatars/"+file;
     avatars.push(entry("avatar-"+id,title,"Avatar",path+".jpg",[{type:"video",src:path+".mp4"}]));
   }
 
