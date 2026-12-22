@@ -43,7 +43,7 @@ const site = (() => {
     "Wild — Mountain Films":"Wild — Vídeos de montaña","Mountain Films":"Vídeos de montaña",
     "Character Study":"Estudio de personaje","Lifestyle Product Shoot":"Producto y estilo de vida",
     "Film & stills":"Vídeo y fotografía","Film & campaign":"Vídeo y campaña",Film:"Vídeo",Stills:"Fotografía",
-    "AI Influencer Content":"Influencer virtual", Creative:"Creativo",Athlete:"Atleta",Fighter:"Luchadora",Italian:"Italiano",Runner:"Corredor",Traveller:"Viajero",Host:"Presentador",
+    Creative:"Creativo",Athlete:"Atleta",Fighter:"Luchadora",Italian:"Italiano",Runner:"Corredor",Traveller:"Viajero",Host:"Presentador",
     "Wild chocolate in the desert":"Chocolate Wild en el desierto","Desert encounter":"Encuentro en el desierto",
     "Gas station":"Gasolinera",Treadmill:"Cinta de correr",Boxing:"Boxeo","Vending Machine":"Máquina expendedora",
     "Track Run":"Carrera en pista","Corner Store":"Tienda de barrio","Beach Kiosk":"Quiosco de playa","Coastal Run":"Carrera junto al mar",
