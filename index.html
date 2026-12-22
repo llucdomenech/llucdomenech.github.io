@@ -10,9 +10,9 @@
   <title>Lluc Domenech — Creative Direction & AI Production</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
-  <link rel="stylesheet" href="chat.css">
-  <link rel="preload" href="layout.js?v=5" as="script">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="chat.css?v=8">
+  <link rel="preload" href="layout.js?v=8" as="script">
   <script src="language.js?v=5"></script>
   <script defer src="motion.js?v=5"></script>
   <script defer src="sculpture.js"></script>
@@ -21,7 +21,7 @@
   <script defer src="categories.js?v=9"></script>
   <script defer src="home.js?v=7"></script>
   <script defer src="chat-copy.js?v=5"></script>
-  <script type="module" src="chat.js?v=7"></script>
+  <script type="module" src="chat.js?v=8"></script>
 </head>
 <body data-page="index">
   <main class="home-stage">
@@ -100,13 +100,17 @@
       <section class="home-films closing podcast" aria-label="Podcast" inert></section>
       <section class="home-films closing avatars" aria-label="Avatars" inert></section>
       <section class="home-films closing prints lifestyle" aria-label="Lifestyle" inert></section>
-      <a class="landing-contact" href="mailto:Llucdc20@gmail.com" inert>
+      <a class="landing-contact" href="mailto:llucdc20@gmail.com" inert>
         llucdc20@gmail.com <span aria-hidden="true">↗</span>
       </a>
       <div class="landing-copy">
-        <h2><a href="about.html">Lluc Domenech©</a></h2>
-        <p>I’m an AI creative director based in Barcelona.</p>
-        <p>I blend photography, motion design and 3D to create films, campaigns and digital characters.</p>
+        <div class="byline">
+          <h2><a href="about.html">Lluc Domenech©</a></h2>
+          <a data-enquiry href="mailto:llucdc20@gmail.com">llucdc20@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <p>I’m a freelance creative director based in Barcelona.</p>
+        <p>I create AI films, product photography and avatars for brands and agencies.</p>
+        <p>Available for new projects.</p>
         <button id="chat-launch" aria-haspopup="dialog" aria-controls="chat" aria-expanded="false">
           <img src="assets/ld.svg" alt="">
           <span>Ask about my work</span>
@@ -178,7 +182,7 @@
       <div class="gallery-strip"></div>
     </aside>
   </dialog>
-  <script src="layout.js?v=5"></script>
+  <script src="layout.js?v=8"></script>
   <script src="visits.js?v=1"></script>
 </body>
 </html>

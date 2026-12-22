@@ -213,7 +213,15 @@ body[data-page="works"]{display:none}
   padding:1.5em 0 max(3.6dvh,18px,env(safe-area-inset-bottom));
   font-size:clamp(13px,.95vw,19px);line-height:1.3;
 }
-.landing-copy h2{font-size:1em;font-weight:470;text-transform:uppercase;margin-bottom:.65em}
+.landing-copy h2{font-size:1em;font-weight:470;text-transform:uppercase}
+.byline{display:flex;align-items:center;justify-content:center;gap:1.15em;margin-bottom:.65em}
+.byline [data-enquiry]{
+  display:inline-flex;align-items:center;gap:.22em;height:max(44px,1.3em);
+  margin-block:min(0px,calc(.65em - 22px));
+  text-decoration:underline;text-underline-offset:.2em;
+}
+.byline [data-enquiry]:is(:hover,:focus-visible){text-decoration-thickness:2px}
+.landing:has(.landing-contact:not([inert])) .byline [data-enquiry]{display:none}
 .landing-copy a:hover{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:700px){
   .landing h1{width:min(94vw,105dvh)}
@@ -426,7 +434,8 @@ body[data-page="works"]{display:none}
 /* Shared navigation. Keep the signature and contact copy clear on Home. */
 #menu{max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;font-size:clamp(25px,min(2.7vw,7.2svh),64px)}
 #menu a[aria-current]:not(:hover,:focus-visible){color:var(--yellow)}
-#menu a:nth-last-child(2){margin-top:.45em}
+#menu a[href="about.html"]{margin-top:.45em}
+#menu [data-enquiry]{display:flex;align-items:center;min-height:44px}
 [data-page="index"] .navigation{top:max(2.7svh,env(safe-area-inset-top));bottom:auto}
 [data-page="index"] #menu{top:calc(100% + 6px);bottom:auto;transform-origin:top right}
 [data-page="index"]:has(.landing.viewing) .navigation{visibility:hidden}

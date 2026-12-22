@@ -14,7 +14,8 @@ import {createChatGallery} from "./chat-gallery.js?v=7";
   const form=panel.querySelector(".chat-compose");
   const input=form.querySelector("textarea");
   const send=form.querySelector("button");
-  const email=document.querySelector(".landing-contact").getAttribute("href").toLowerCase();
+  const email=document.querySelector(".landing-contact").getAttribute("href");
+  const address=new URL(email).pathname;
   const turns=[];
   // Keep the actual gallery results with their visible reply, independently
   // of model context trimming, active thumbnails and subsequent replays.
@@ -112,7 +113,11 @@ import {createChatGallery} from "./chat-gallery.js?v=7";
     if(!Object.hasOwn(chatCopy,code)) return;
     lang=code;
     copy=chatCopy[code];
-    if(staticSite) copy={...copy,review:copy.manual,hello:copy.hello.replace("AI ","")};
+    if(staticSite) {
+      copy={...copy,review:copy.manual,hello:copy.hello.replace("AI ","")};
+      if(code==="es") copy.request="Preparar correo";
+      if(code==="en") copy.request="Draft an email";
+    }
     gallery.language(code);
     input.placeholder=copy.placeholder;
     pending.firstElementChild.textContent=copy.thinking;
@@ -215,7 +220,7 @@ import {createChatGallery} from "./chat-gallery.js?v=7";
       log.querySelectorAll(".chat-contact").forEach(group=>group.remove());
       const group=document.createElement("div");
       group.className="chat-contact";
-      if(channel!=="phone") link(group,email.slice(7),email);
+      if(channel!=="phone") link(group,address,email);
       if(channel!=="email") link(group,"+34 664 292 535","tel:+34664292535");
       const button=document.createElement("button");
       button.className="request-button";
@@ -314,7 +319,7 @@ import {createChatGallery} from "./chat-gallery.js?v=7";
     const transcript=transcriptFromLog(log,examplesByReply);
     if(!mailReady) {
       const body=contactText(contact,details,transcript,shownMedia,document.baseURI,lang,site.translate);
-      location.href=email+"?subject="+encodeURIComponent(lang==="en"?"Portfolio · Project enquiry":"Portfolio · Solicitud de contacto")+"&body="+encodeURIComponent(body);
+      location.href=email+"&body="+encodeURIComponent(body);
       setProse(status,copy.manual);
       return;
     }
@@ -335,7 +340,7 @@ import {createChatGallery} from "./chat-gallery.js?v=7";
       closeRequest();
     } catch {
       setProse(status,copy.error+" ");
-      link(status,email.slice(7),email);
+      link(status,address,email);
     } finally {
       sending=false;
       for(const control of request.elements) control.disabled=false;

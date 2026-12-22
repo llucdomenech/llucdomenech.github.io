@@ -61,6 +61,7 @@ document.body.insertAdjacentHTML("beforeend",`
       ${Object.entries(categories).map(([id,name])=>`<a href="${id}.html">${name}</a>`).join("")}
       <a href="process.html">Process</a>
       <a href="about.html">About</a><a href="index.html#talk" data-talk>Talk</a>
+      <a data-enquiry href="mailto:llucdc20@gmail.com">Email Lluc ↗</a>
     </nav>
   </div>
 `);
@@ -127,6 +128,9 @@ for(const node of document.querySelectorAll("[aria-label]:not([lang]),[alt]:not(
 for(const node of document.querySelectorAll("#menu a,.category-head h1,.studio h1,.watch,#inspect button,.bio h2,.bio .tag,#chat-launch span:first-of-type,#chat-title,#chat header>span")){
   site.text(node,node.textContent);
 }
+const enquiryURL="mailto:llucdc20@gmail.com?subject="+encodeURIComponent("Portfolio · Solicitud de contacto");
+site.text(menu.querySelector("[data-enquiry]"),"Email Lluc ↗","Escribir a Lluc ↗");
+for(const link of document.querySelectorAll("[data-enquiry],.landing-contact")) link.href=enquiryURL;
 const descriptions={
   index:"Dirección creativa y producción con IA desde Barcelona. Vídeos, campañas y personajes digitales de Lluc Domenech.",
   films:"Del snowboard a las calles de Barcelona. Una selección de vídeos de Lluc Domenech para Wild.",
@@ -145,9 +149,10 @@ site.text(document.querySelector("title"),pageTitle,currentPage==="index"?
   "Lluc Domenech — Dirección creativa y producción con IA":site.translate(pageTitle.split(" — ")[0],"es")+" — Lluc Domenech");
 
 if(currentPage==="index"){
-  const [intro,work]=document.querySelectorAll(".landing-copy p");
-  site.text(intro,intro.textContent,"Soy director creativo en Barcelona y trabajo con IA.");
-  site.text(work,work.textContent,"Creo vídeos, campañas y personajes digitales combinando fotografía, animación y 3D.");
+  const [intro,work,availability]=document.querySelectorAll(".landing-copy p");
+  site.text(intro,intro.textContent,"Soy director creativo freelance en Barcelona.");
+  if(availability) site.text(availability,availability.textContent,"Disponible para nuevos proyectos.");
+  site.text(work,work.textContent,"Creo vídeos, fotos de producto y avatares con IA para marcas y agencias.");
 }
 if(currentPage==="about"){
   const paragraphs=document.querySelectorAll(".bio p");
