@@ -380,18 +380,13 @@ body[data-page="works"]{display:none}
   content:"";position:absolute;inset:100% 0 auto;height:100dvh;background:var(--paper);z-index:0;
 }
 .landing-copy{z-index:2}
-.home-films.skate,.home-films.player-config{
+.home-films.skate{
   --space:calc(100dvh - var(--intro-height) - var(--signature-height) - 6dvh);
-  --w:min(92vw,calc(var(--space)*16/9));
+  --w:min(92vw,calc(var(--space)*4/3));
 }
-.home-films.skate{--w:min(92vw,calc(var(--space)*4/3))}
 .skate button:nth-child(1){
   top:calc(2dvh + (var(--space) - var(--w)*3/4)/2);
   left:calc(50% - var(--w)/2);height:auto;aspect-ratio:4/3;
-}
-.player-config button:nth-child(1){
-  top:calc(2dvh + (var(--space) - var(--w)*9/16)/2);
-  left:calc(50% - var(--w)/2);height:auto;aspect-ratio:16/9;
 }
 .home-films.roadstar{
   visibility:hidden;

@@ -130,7 +130,7 @@ for(const node of document.querySelectorAll("#menu a,.category-head h1,.studio h
 const descriptions={
   index:"Dirección creativa y producción con IA desde Barcelona. Vídeos, campañas y personajes digitales de Lluc Domenech.",
   films:"Del snowboard a las calles de Barcelona. Una selección de vídeos de Lluc Domenech para Wild.",
-  animation:"Animaciones de Lluc Domenech, entre ellas Wild — Tenis, La hora roja, Player Config, Estudio de personaje y Hola, soy Manu.",
+  animation:"Animaciones de Lluc Domenech, entre ellas Wild — Tenis, La hora roja, Estudio de personaje, Hola, soy Manu y Player Config.",
   sessions:"Fotografía y vídeo para Road Trip, Desert, Pisa Sporting Club y City Café. Por Lluc Domenech.",
   architecture:"Hoteles y villas en foto y vídeo. Del modelo en Blender al plano final, por Lluc Domenech.",
   avatars:"Avatares con IA, presentadores de pódcast y personajes digitales de Lluc Domenech.",

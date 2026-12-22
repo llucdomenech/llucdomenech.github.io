@@ -23,13 +23,13 @@ function categoryGroups(page) {
       return [
         group("cinema",[
           opening("wild-tenis","Wild — Tenis",16/9),
-          opening("la-hora-roja","La hora roja",16/9),
-          film(item("player-config"),16/9)
+          opening("la-hora-roja","La hora roja",16/9)
         ]),
         group("pair",[
           {...cat,id:"character-study",poster:cover.src,title:"Character Study",ratio:9/16},
           opening("hola-manu","Hola, soy Manu",9/16)
-        ])
+        ]),
+        group("cinema",[film(item("player-config"),16/9)])
       ];
     }
     case "sessions": {

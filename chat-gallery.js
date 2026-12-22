@@ -24,7 +24,7 @@ export function galleryLibrary(groups){
   }
   media.mountain=films.filter(a=>["alpine-chess","downhill"].includes(a.id)).map(a=>entry("mountain",a));
   media.films=[...media.snow,...media.bike,...media.roadstar];
-  media.animation=[...media.tennis,...media.chase,...media.player,...media.cat,...media.cruz];
+  media.animation=[...media.tennis,...media.chase,...media.cat,...media.cruz,...media.player];
   for(const group of groups("sessions")){
     const id=Object.keys(destinations).find(key=>destinations[key][1]==="sessions.html#"+group.id);
     let still=0;

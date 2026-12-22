@@ -23,11 +23,9 @@ const cafe = document.querySelector(".city-cafe");
 const cafeFilm = cafe.querySelector("video");
 const cafeItems = [...cafe.children];
 const stream = document.querySelector(".scene-stream");
-const player = document.querySelector(".player-config");
-const playerFilm = player.querySelector("video");
 const roadstar = document.querySelector(".roadstar");
 const roadstarFilm = roadstar.querySelector("video");
-const playerStop = 1220, roadstarStop = playerStop + 1180;
+const roadstarStop = 1220;
 let finaleTime = 0, finaleTarget = 0;
 const {collection,projects} = buildPortfolio();
 const project = slug => collection.find(item => item.slug === slug);
@@ -88,7 +86,7 @@ for (const panel of galleries) {
   }));
 }
 const closing = [architecture,spaces,villas,interview,avatars,lifestyle];
-const finaleStops = [0,playerStop,roadstarStop];
+const finaleStops = [0,roadstarStop];
 for (const panel of closing) {
   panel.start = finaleStops.at(-1);
   panel.stop = panel.start + (panel.prints ? 1340 : 1120 + (panel.items.length-1)*36);
@@ -116,7 +114,7 @@ const scenes = wildScenes.map((scene,i)=>{
   return {card,video,ratio:scene.ratio,side:i%2,offset:Math.random(),size:Math.random(),
     gap:.07+Math.random()*.11,tilt:Math.random()*12-6,visible:false};
 });
-const zoomable = [...clips, skateFilm, ...mountainClips, pisaFilm, cafeFilm,playerFilm,roadstarFilm,
+const zoomable = [...clips, skateFilm, ...mountainClips, pisaFilm, cafeFilm,roadstarFilm,
   ...closing.flatMap(panel=>panel.videos),...scenes.map(scene=>scene.video)];
 const landing = films.closest(".landing");
 const copy = landing.querySelector(".landing-copy");
@@ -235,7 +233,7 @@ const cafeStop = pisaStop + cafeDelay + cafeSlide + Math.max(...cafeDelays);
 const streamStop = cafeStop + 1160;
 const stops = [0,spin,group,skateStop,featureStop,photosStop,roadStop,roadFocus,mountainStop,pisaStop,cafeStop,streamStop];
 let stage = 0, time = 0, drawn = -1;
-let small, rise, skateShift, featureShift, signatureShift, playerShift, roadstarShift, photoTravel, cafeOffsets, driveScale, driveShift;
+let small, rise, skateShift, featureShift, signatureShift, roadstarShift, photoTravel, cafeOffsets, driveScale, driveShift;
 let scrollTarget = 0, scrollLimit = 0, streamHeight = 1, streamShift = 0;
 function measureScenes(signatureTop,signatureHeight) {
   // Reserve a strip for the signature when the two columns become one.
@@ -406,7 +404,6 @@ function measure() {
   contactLink.style.setProperty("--contact-top",(contactTop+contactShift)+"px");
   const belowFilm = card => card.offsetTop + card.offsetHeight + innerHeight*.025 - signatureTop;
   skateShift = belowFilm(skateFilm.parentElement);
-  playerShift = belowFilm(playerFilm.parentElement);
   roadstarShift = roadstarFilm.parentElement.offsetHeight + innerHeight*.05 - signatureTop;
   // Centre the film on its own, keeping the signature just below the frame.
   const gap = innerHeight*.025;
@@ -454,7 +451,6 @@ function advance(direction) {
       : finaleStops.findLast(t=>t<finaleTime);
     if (next === undefined) return;
     finaleTarget = next;
-    if (next === playerStop) roadstarFilm.preload = "metadata";
     for (const panel of closing) {
       if (panel.start === next || panel.stop === next) panel.prepare();
     }
@@ -464,7 +460,7 @@ function advance(direction) {
   const next = clamp(stage+direction,0,stops.length-1);
   if (next === stage) return;
   stage = next;
-  if (stops[stage] === streamStop) playerFilm.preload = "metadata";
+  if (stops[stage] === streamStop) roadstarFilm.preload = "metadata";
   if (stops[stage] === cafeStop) {
     for (const {video} of scenes.slice(0,4)) video.preload = "metadata";
   }
@@ -662,7 +658,6 @@ function syncFinale() {
       if (hidden && video.currentTime) video.currentTime = 0;
     }
   }
-  syncFilm(playerFilm,playerStop,player.style.visibility === "hidden");
   syncFilm(roadstarFilm,roadstarStop,roadstar.style.visibility === "hidden");
   for (const panel of [architecture,villas,interview]) {
     for (const video of panel.videos) syncFilm(video,panel.stop,panel.section.style.visibility === "hidden");
@@ -697,21 +692,14 @@ function composeClosing(panel) {
   });
 }
 function composeFinale() {
-  const enter = smooth((finaleTime-200)/(playerStop-200));
-  const leave = smooth((finaleTime-playerStop)/880);
-  const road = smooth((finaleTime-playerStop-160)/(roadstarStop-playerStop-160));
-  const tilt = 1-enter-leave;
-  player.inert = finaleTime !== playerStop;
-  player.style.visibility = enter > 0 && leave < 1 ? "visible" : "hidden";
-  playerFilm.parentElement.style.transform = tilt === 0 ? "none" :
-    `translate3d(0,${tilt*106}dvh,0) perspective(1300px) rotateX(${-35*tilt}deg) scale(${1-.22*Math.abs(tilt)})`;
+  const enter = smooth((finaleTime-200)/(roadstarStop-200));
   const roadExit = smooth((finaleTime-roadstarStop)/790);
-  const roadTilt = 1-road-roadExit;
+  const roadTilt = 1-enter-roadExit;
   roadstar.inert = finaleTime !== roadstarStop;
-  roadstar.style.visibility = road > 0 && roadExit < 1 ? "visible" : "hidden";
+  roadstar.style.visibility = enter > 0 && roadExit < 1 ? "visible" : "hidden";
   roadstarFilm.parentElement.style.transform = roadTilt === 0 ? "none" :
     `translate3d(0,${roadTilt*106}dvh,0) perspective(1200px) rotateX(${-31*roadTilt}deg) scale(${1-.18*Math.abs(roadTilt)})`;
-  let shift = lerp(lerp(streamShift,playerShift,enter),roadstarShift,road);
+  let shift = lerp(streamShift,roadstarShift,enter);
   for (const panel of closing) {
     composeClosing(panel);
     shift = lerp(shift,panel.shift,smooth((finaleTime-panel.start)/(panel.stop-panel.start)));
@@ -832,7 +820,7 @@ function paint(now) {
   if (reduced.matches) finaleTime = finaleTarget;
   else if (time >= goal-10 || finaleTime) finaleTime += clamp(finaleTarget-finaleTime,-dt,dt);
   const updateFinale = (previousFinale !== finaleTime || drawn < 0) && (finaleTime || previousFinale);
-  if (previousFinale !== finaleTime && drawn === time && Math.min(previousFinale,finaleTime) < playerStop) composeScenes();
+  if (previousFinale !== finaleTime && drawn === time && Math.min(previousFinale,finaleTime) < roadstarStop) composeScenes();
   compose();
   if (updateFinale) {
     composeFinale();
