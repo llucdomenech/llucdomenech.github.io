@@ -904,6 +904,29 @@ function paint(now) {
   if (movingPrints || time !== goal || finaleTime !== finaleTarget || (ready && !reduced.matches)) schedule();
 }
 
+// Home has no native scroll. Report the last scene actually rendered, not queued input.
+// Each stop and each long gallery occupy one step regardless of the viewport size.
+function homeReadingPosition() {
+  const opening = ["Inicio","Firma","Destacados","Skate","Navidad","Tenis","Road Trip · fotos",
+    "Road Trip","Road Trip · ampliado","Mountain Films","Pisa","City Café","Escenas"];
+  const ending = ["Roadstar","Hotel","Arquitectura · fotos","Villas","Podcast","Avatares","Lifestyle","Contacto"];
+  const last = stops.length-1;
+  let step = stops.findLastIndex(stop=>time>=stop);
+  let section = opening[step];
+  if (step === last) {
+    step += scrollLimit>0 ? clamp((time-streamStop)/(scrollLimit*1000)) : 1;
+    const reached = finaleStops.findLastIndex(stop=>finaleTime>=stop);
+    step += reached;
+    if (reached) section = ending[reached-1];
+    for (const panel of galleries) {
+      if (finaleTime>panel.stop) step++;
+      else if (finaleTime===panel.stop) step += panel.limit ? panel.progress : 1;
+    }
+  }
+  const total = last+1+ending.length+galleries.length;
+  return {percent:finaleTime===contactStop ? 100 : Math.min(99,Math.floor(100*step/total)),section};
+}
+
 // A single gesture stays inside its gallery, including trackpad inertia.
 function scrollableGallery(direction) {
   if (selected || finaleTime !== finaleTarget) return null;
