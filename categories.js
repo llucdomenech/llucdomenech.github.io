@@ -13,7 +13,10 @@ function categoryGroups(page) {
     case "films":
       return [
         group("portraits",["wild-technologic","bicifocus","roadstar"].map(slug=>film(item(slug)))),
-        group("cinema",[opening("wild-skate","Wild — NOC*FFEE Skate",4/3,"?v=2")]),
+        group("cinema",[
+          opening("wild-skate","Wild — NOC*FFEE Skate",4/3,"?v=2"),
+          opening("wild-navidad","Wild — Christmas",16/9)
+        ]),
         group("portraits",["sequence-01","the-next-human"]
           .map(slug=>film(item(slug))).concat(opening("wild-nocoffee","Wild — NOC*FFEE",3/4))),
         group("pair",item("mountain-films").scenes.map(scene=>film(scene)),"Mountain Films","mountain")

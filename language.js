@@ -17,6 +17,7 @@ const site = (() => {
   document.documentElement.lang=lang;
 
   const labels={
+    "Wild — Christmas":"Wild — Navidad",
     AI:"IA",Home:"Inicio",Films:"Vídeos",Animation:"Animación",Sessions:"Sesiones",Architecture:"Arquitectura",
     Avatars:"Avatares",Process:"Proceso",About:"Sobre mí",Talk:"Hablemos",Project:"Proyecto",
     Menu:"Menú","Main navigation":"Menú principal",Language:"Idioma",Collections:"Categorías",

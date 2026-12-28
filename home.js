@@ -124,32 +124,53 @@ const stills = [...roadtrip.querySelectorAll("img")];
 const drive = landing.querySelector(".roadtrip-film video");
 const photoDelays = [.12,0,.06,.18];
 let selected = null;
-const feature = document.querySelector(".home-feature");
-const animation = feature.querySelector("video");
-const soundButton = feature.querySelector("button");
 function soundWanted() {
   try { return sessionStorage.getItem("portfolio-sound") !== "off"; } catch { return true; }
 }
-function setFeatureSound(on) {
-  animation.muted = !on;
-  soundButton.setAttribute("aria-pressed",String(on));
-  site.attr(soundButton,"aria-label",on ? "Mute" : "Enable sound");
-}
-async function playFeature(sound) {
-  setFeatureSound(sound);
-  try {
-    await animation.play();
-  } catch (error) {
-    if (error.name !== "NotAllowedError" || animation.muted || !featureActive()) return;
-    setFeatureSound(false);
-    animation.play().catch(()=>{});
+
+// The two full-width films share the same framing and sound preference.
+function makeFeature(selector,enter,start,end,leave) {
+  const section = document.querySelector(selector);
+  const video = section.querySelector("video");
+  const button = section.querySelector("button");
+  const active = () => time >= start && time <= end && !document.hidden && !chatPanel.open;
+  function setSound(on) {
+    video.muted = !on;
+    button.setAttribute("aria-pressed",String(on));
+    site.attr(button,"aria-label",on ? "Mute" : "Enable sound");
   }
+  async function play(sound) {
+    setSound(sound);
+    try {
+      await video.play();
+    } catch (error) {
+      if (error.name !== "NotAllowedError" || video.muted || !active()) return;
+      setSound(false);
+      video.play().catch(()=>{});
+    }
+  }
+  button.addEventListener("click",()=>{
+    const sound = video.muted;
+    try { sessionStorage.setItem("portfolio-sound",sound ? "on" : "off"); } catch {}
+    play(sound);
+  });
+  function sync() {
+    if (active()) {
+      if (video.paused) play(soundWanted());
+    } else {
+      if (!video.paused) video.pause();
+      if ((time <= enter || time >= leave) && video.currentTime > 0) video.currentTime = 0;
+    }
+  }
+  function position(progress,centred,exit) {
+    section.inert = time < start || time > end;
+    section.style.visibility = time > enter && exit < 1 ? "visible" : "hidden";
+    const tilt = Math.sin((progress-exit)*Math.PI);
+    section.style.transform = `translate3d(0,calc(${100*(1-progress)}dvh + ${centred*featureShift}px - ${exit*110}%),0)
+      perspective(1600px) rotateX(${-9*tilt}deg) scale(${1-.06*tilt})`;
+  }
+  return {section,video,sync,position};
 }
-soundButton.addEventListener("click",()=>{
-  const sound = animation.muted;
-  try { sessionStorage.setItem("portfolio-sound",sound ? "on" : "off"); } catch {}
-  playFeature(sound);
-});
 
 // Use the same decoder in both views. The small crop opens to the full frame.
 function frameClip(video) {
@@ -215,7 +236,8 @@ let frame = 0, last = 0, x = .5, y = .5, targetX = x, targetY = y;
 const spin = 1060, slide = 860, stagger = 170;
 const group = spin + slide + stagger*(clips.length-1);
 const skateStop = group + 1040;
-const featureStop = skateStop + 1040;
+const christmasStop = skateStop + 1040;
+const featureStop = christmasStop + 1040;
 const photosStop = featureStop + 920;
 const roadStop = photosStop + 1100;
 const roadFocus = roadStop + 810;
@@ -231,8 +253,10 @@ const cafeDelay = 380, cafeSlide = 820;
 const cafeDelays = [0,90,310,145,200,365,255];
 const cafeStop = pisaStop + cafeDelay + cafeSlide + Math.max(...cafeDelays);
 const streamStop = cafeStop + 1160;
-const stops = [0,spin,group,skateStop,featureStop,photosStop,roadStop,roadFocus,mountainStop,pisaStop,cafeStop,streamStop];
+const stops = [0,spin,group,skateStop,christmasStop,featureStop,photosStop,roadStop,roadFocus,mountainStop,pisaStop,cafeStop,streamStop];
 let stage = 0, time = 0, drawn = -1;
+const christmas = makeFeature(".home-feature.christmas",skateStop,christmasStop,christmasStop,featureStop);
+const tennis = makeFeature(".home-feature.tennis",christmasStop,featureStop,photosStop,roadStop);
 let small, rise, skateShift, featureShift, signatureShift, roadstarShift, photoTravel, cafeOffsets, driveScale, driveShift;
 let scrollTarget = 0, scrollLimit = 0, streamHeight = 1, streamShift = 0;
 function measureScenes(signatureTop,signatureHeight) {
@@ -394,7 +418,7 @@ function measure() {
   if (rise) small = Math.min(small,films.clientHeight*.14/heading.clientHeight);
   // Reserve the space above the settled wordmark without moving the introduction.
   const signatureTop = heading.offsetTop + heading.offsetHeight*(1-small)/2 + rise;
-  feature.style.height = signatureTop+"px";
+  christmas.section.style.height = tennis.section.style.height = signatureTop+"px";
   landing.style.setProperty("--above-signature",signatureTop+"px");
   landing.style.setProperty("--below-signature",(signatureTop + heading.offsetHeight*small)+"px");
   landing.style.setProperty("--road-origin",(-heading.offsetHeight*small/2)+"px");
@@ -409,10 +433,10 @@ function measure() {
   roadstarShift = roadstarFilm.parentElement.offsetHeight + innerHeight*.05 - signatureTop;
   // Centre the film on its own, keeping the signature just below the frame.
   const gap = innerHeight*.025;
-  const frameHeight = animation.parentElement.offsetHeight;
+  const frameHeight = tennis.video.parentElement.offsetHeight;
   const roomBelow = copy.offsetTop - heading.offsetHeight*small - gap;
   const centre = Math.min(innerHeight/2,roomBelow - frameHeight/2);
-  featureShift = centre - feature.offsetHeight/2;
+  featureShift = centre - tennis.section.offsetHeight/2;
   signatureShift = centre + frameHeight/2 + gap - signatureTop;
   // Fit the 4:5 film in the viewport, keeping a white margin on every side.
   const focusHeight = Math.min(landing.clientHeight*.82,landing.clientWidth*.88*5/4);
@@ -467,7 +491,8 @@ function advance(direction) {
     for (const {video} of scenes.slice(0,4)) video.preload = "metadata";
   }
   if (stops[stage] === group) skateFilm.preload = "metadata";
-  if (stops[stage] === skateStop) animation.preload = "metadata";
+  if (stops[stage] === skateStop) christmas.video.preload = "metadata";
+  if (stops[stage] === christmasStop) tennis.video.preload = "metadata";
   if (stops[stage] === photosStop) drive.preload = "auto";
   if (stops[stage] === mountainStop) pisaFilm.preload = "metadata";
   if (stops[stage] === pisaStop) cafeFilm.preload = "metadata";
@@ -479,9 +504,6 @@ function advance(direction) {
   }
   schedule();
 }
-function featureActive() {
-  return time >= featureStop && time <= photosStop && !document.hidden;
-}
 // Talk has its own player. Keep Home quiet until the dialog closes.
 new MutationObserver(()=>{
   if(chatPanel.open) document.querySelectorAll(".home-stage video").forEach(video=>video.pause());
@@ -491,12 +513,8 @@ function syncPlayback(force = false) {
   if(chatPanel.open) return;
   if (force) syncFinale();
   // Hold the outgoing frame until it has left the viewport.
-  if (featureActive()) {
-    if (animation.paused) playFeature(soundWanted());
-  } else {
-    if (!animation.paused) animation.pause();
-    if ((time <= skateStop || time >= roadStop) && animation.currentTime > 0) animation.currentTime = 0;
-  }
+  christmas.sync();
+  tennis.sync();
   const roadHidden = time >= roadEnd;
   if (time >= roadStop && time <= roadFocus && !document.hidden) {
     if (drive.paused) drive.play().catch(()=>{});
@@ -530,7 +548,7 @@ function syncPlayback(force = false) {
     const start = spin + i*stagger;
     syncClip(video,start,start + slide*.7,resume,skateStop);
   });
-  syncClip(skateFilm,group,skateStop,skateStop,featureStop);
+  syncClip(skateFilm,group,skateStop,skateStop,christmasStop);
   mountainClips.forEach((video,i)=>{
     const start = roadFocus + mountainDelay + i*mountainStagger;
     syncClip(video,start,start + mountainSlide*.78,mountainStop + mountainExit*.4,mountainStop + mountainExit);
@@ -756,23 +774,23 @@ function compose() {
   if (time > pisaStop || drawn > pisaStop || drawn < 0) composeCafe();
   if (time > group || drawn > group || drawn < 0) {
     const skateEntry = smooth((time-group)/(skateStop-group));
-    const progress = smooth((time-skateStop)/(featureStop-skateStop));
-    const turn = 1-skateEntry-progress;
+    const christmasEntry = smooth((time-skateStop)/(christmasStop-skateStop));
+    const progress = smooth((time-christmasStop)/(featureStop-christmasStop));
+    const turn = 1-skateEntry-christmasEntry;
     skate.inert = time !== skateStop;
-    skate.style.visibility = time > group && time < featureStop ? "visible" : "hidden";
+    skate.style.visibility = time > group && time < christmasStop ? "visible" : "hidden";
     skateFilm.parentElement.style.transform = turn === 0 ? "none" :
       `translate3d(0,${turn*106}dvh,0) perspective(1300px) rotateX(${-30*turn}deg) scale(${1-.18*Math.abs(turn)})`;
     const photosPhase = clamp((time-featureStop)/(photosStop-featureStop));
     const centred = progress * (1-smooth(photosPhase));
     const roadPhase = clamp((time-photosStop)/(roadStop-photosStop));
     const exit = smooth(roadPhase/.84);
-    const tilt = Math.sin((progress-exit)*Math.PI);
-    feature.inert = time < featureStop || time > photosStop;
-    feature.style.visibility = time > skateStop && exit < 1 ? "visible" : "hidden";
+    const christmasCentre = christmasEntry*(1-progress);
+    christmas.position(christmasEntry,christmasCentre,progress);
+    tennis.position(progress,centred,exit);
     films.style.transform = skateEntry ? `translate3d(0,${-100*skateEntry}dvh,0) scale(${1-.06*Math.sin(skateEntry*Math.PI)})` : "";
-    feature.style.transform = `translate3d(0,calc(${100*(1-progress)}dvh + ${centred*featureShift}px - ${exit*110}%),0)
-      perspective(1600px) rotateX(${-9*tilt}deg) scale(${1-.06*tilt})`;
-    heading.style.transform = `translateY(${rise+skateEntry*(1-progress)*skateShift+centred*signatureShift}px) scale(${small})`;
+    const shift = skateEntry*(1-christmasEntry)*skateShift + (christmasCentre+centred)*signatureShift;
+    heading.style.transform = `translateY(${rise+shift}px) scale(${small})`;
     roadtrip.style.visibility = photosPhase > 0 && time < roadEnd ? "visible" : "hidden";
     roadtrip.classList.toggle("rising",roadPhase > 0);
     stills.forEach((photo,i)=>{

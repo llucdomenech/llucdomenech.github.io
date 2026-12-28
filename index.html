@@ -13,13 +13,13 @@
   <link rel="stylesheet" href="styles.css?v=8">
   <link rel="stylesheet" href="chat.css?v=8">
   <link rel="preload" href="layout.js?v=9" as="script">
-  <script src="language.js?v=5"></script>
+  <script src="language.js?v=6"></script>
   <script defer src="motion.js?v=5"></script>
   <script defer src="sculpture.js"></script>
   <script defer src="catalog.js?v=2"></script>
   <script defer src="selection.js?v=2"></script>
-  <script defer src="categories.js?v=9"></script>
-  <script defer src="home.js?v=8"></script>
+  <script defer src="categories.js?v=10"></script>
+  <script defer src="home.js?v=9"></script>
   <script defer src="chat-copy.js?v=6"></script>
   <script type="module" src="chat.js?v=8"></script>
 </head>
@@ -118,7 +118,19 @@
         </button>
       </div>
     </div>
-    <section class="home-feature" aria-label="Wild — Tenis" inert>
+    <section class="home-feature christmas" aria-label="Wild — Christmas" inert>
+      <div class="feature-frame">
+        <video playsinline muted loop preload="none" aria-label="Wild — Christmas" poster="assets/opening/wild-navidad.jpg" src="assets/media/wild-navidad.mp4"></video>
+        <button type="button" data-sound aria-label="Enable sound" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 9H7L12 5V19L7 15H3Z"/>
+            <path class="on" d="M15 9Q18 12 15 15M18 6Q24 12 18 18"/>
+            <path class="off" d="M15 9L21 15M21 9L15 15"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <section class="home-feature tennis" aria-label="Wild — Tenis" inert>
       <div class="feature-frame">
         <video playsinline muted loop preload="none" aria-label="Wild — Tenis" poster="assets/opening/wild-tenis.jpg" src="assets/media/wild-tenis.mp4"></video>
         <button type="button" data-sound aria-label="Enable sound" aria-pressed="false">
