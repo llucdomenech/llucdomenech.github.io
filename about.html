@@ -18,6 +18,13 @@
   <script defer src="motion.js?v=5"></script>
   <script defer src="sculpture.js"></script>
   <script defer src="app.js?v=5"></script>
+  <style>
+    #privacy{grid-column:1/-1;max-width:48ch;font-size:14px;line-height:1.4;letter-spacing:normal;color:#525252}
+    #privacy summary{width:fit-content;padding:.65em 0;cursor:pointer}
+    #privacy button{padding:.75em 0;color:var(--black);text-decoration:underline;text-underline-offset:.2em}
+    #privacy button:disabled,html[lang=en] #privacy [lang=es],html[lang=es] #privacy [lang=en]{display:none}
+    #status{margin-top:.75em}
+  </style>
 </head>
 <body data-page="about">
   <a href="index.html" class="mark" aria-label="Lluc Domenech home">
@@ -41,9 +48,16 @@
       <div><h2>Creative direction</h2><p>Art direction<br>Campaigns<br>Lettering<br>Film &amp; editing</p></div>
       <div><h2>Digital production</h2><p>AI characters<br>Animation<br>3D visualization<br>Motion design</p></div>
       <a class="tag" href="index.html">View projects</a>
+      <details id="privacy" hidden>
+        <summary><span lang="en">Privacy</span><span lang="es">Privacidad</span></summary>
+        <div lang="es">Umami mide las visitas, el tiempo activo aproximado, el avance por la web y los vídeos visibles o ampliados durante al menos dos segundos.<br>Incluye el idioma, la ubicación aproximada y el sitio de procedencia.<br>No usa cookies de seguimiento ni recibe mensajes del chat.<br>Tu preferencia se guarda en este navegador hasta que borres los datos del sitio.</div>
+        <div lang="en">Umami measures visits, estimated active time, scroll depth and videos playing in view or expanded for at least two seconds.<br>It also records language, approximate location and referring site.<br>It uses no tracking cookies and never receives chat messages.<br>Your preference stays in this browser until you clear site data.</div>
+        <div id="status" role="status"></div>
+        <button id="preference" type="button" disabled></button>
+      </details>
     </div>
   </main>
   <script src="layout.js?v=9"></script>
-  <script src="visits.js?v=2"></script>
+  <script src="visits.js?v=3"></script>
 </body>
 </html>

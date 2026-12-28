@@ -9,8 +9,10 @@
     catch { return true; } // Do not count if the preference cannot be checked.
   }
 
-  // This settings page is never counted, including on first use from a new device.
-  if (document.body.dataset.page === "privacy") {
+  // Preferences live in About. Legacy settings links must not create a visit.
+  const privacy = document.body.dataset.page === "about" && document.getElementById("privacy");
+  if (privacy) {
+    privacy.hidden = false;
     const status = document.querySelector("#status");
     const button = document.querySelector("#preference");
     const params = new URL(location.href);
@@ -34,26 +36,20 @@
         button.disabled = true;
       }
     }
-    document.title = site.choose("Privacy", "Privacidad") + " — Lluc Domenech";
-    document.querySelector("#back").href = "/?lang=" + site.lang;
+    site.onChange(render);
     button.onclick = () => update(!excluded());
     window.addEventListener("storage", render);
     window.addEventListener("pageshow", event => { if (event.persisted) render(); });
-    if (params.hash === "#excluir") {
-      update(true);
-      history.replaceState(null, "", params.pathname + params.search);
-    } else render();
-    return;
+    if (params.hash === "#excluir" || params.hash === "#privacy") {
+      privacy.open = true;
+      if (params.hash === "#excluir") {
+        update(true);
+        history.replaceState(null, "", params.pathname + params.search + "#privacy");
+      }
+      privacy.scrollIntoView({block:"center"});
+      return;
+    }
   }
-
-  const menu = document.getElementById("menu");
-  const link = document.createElement("a");
-  link.href = "privacy.html";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.style.cssText = "font-size:14px;letter-spacing:0;margin-top:12px;padding:5px";
-  site.text(link, "Privacy ↗", "Privacidad ↗");
-  menu.append(link);
 
   if (location.origin !== "https://llucdomenech.github.io" || window.top !== window ||
       !document.querySelector('meta[name="portfolio-static"]') || excluded()) return;
