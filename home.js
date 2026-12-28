@@ -257,7 +257,7 @@ const stops = [0,spin,group,skateStop,christmasStop,featureStop,photosStop,roadS
 let stage = 0, time = 0, drawn = -1;
 const christmas = makeFeature(".home-feature.christmas",skateStop,christmasStop,christmasStop,featureStop);
 const tennis = makeFeature(".home-feature.tennis",christmasStop,featureStop,photosStop,roadStop);
-let small, rise, skateShift, featureShift, signatureShift, roadstarShift, photoTravel, cafeOffsets, driveScale, driveShift;
+let small, rise, skateShift, featureShift, signatureShift, roadstarShift, photoFrames, cafeOffsets, driveScale, driveShift;
 let scrollTarget = 0, scrollLimit = 0, streamHeight = 1, streamShift = 0;
 function measureScenes(signatureTop,signatureHeight) {
   // Reserve a strip for the signature when the two columns become one.
@@ -410,6 +410,51 @@ function measureClosing(signatureTop,signatureHeight) {
   arrange(avatars,portraitRows.map(n=>Array(n).fill(portrait ? .61 : .69)),portrait ? 2 : 0);
   for (const panel of galleries) measurePrints(panel,w,h,signatureTop,signatureHeight);
 }
+// Fit the full portraits on both sides of the signature, then animate between those layouts.
+function measureRoadTrip(signatureTop) {
+  const width = roadtrip.clientWidth;
+  const bottom = roadtrip.offsetTop;
+  const gap = Math.min(width*.014,innerHeight*.022);
+  const twoRows = matchMedia("(max-aspect-ratio:3/4)").matches;
+  const nav = menu.parentElement.getBoundingClientRect();
+  const ratios = stills.map(img=>img.naturalWidth/img.naturalHeight || 800/1075);
+  function layout(above) {
+    const room = above ? signatureTop : Math.max(1,roadtrip.clientHeight);
+    const origin = above ? -bottom : 0;
+    if (twoRows) {
+      return stills.map((_,i)=>{
+        const right = i%2;
+        const inset = above && right && width*.5+room*.38 > nav.left
+          ? nav.bottom+gap : room*(right ? .02 : .055);
+        const height = Math.min((room-inset-gap*2)/2,(width*.46-gap)/ratios[i]);
+        const x = width/2 + (right ? gap/2 : -gap/2-height*ratios[i]);
+        const y = origin + inset + (i<2 ? 0 : height+gap);
+        return {x,y,height};
+      });
+    }
+    // The outer pair can extend alongside the logo without covering it.
+    const extra = Math.min(room*.37,bottom-signatureTop+room*.12);
+    const heights = [room*.92+extra,room*.87,room*.93,room*.88+extra];
+    if (above) heights[3] = Math.min(heights[3],copy.offsetTop-nav.bottom-2*gap);
+    const total = heights.reduce((sum,h,i)=>sum+h*ratios[i],0);
+    const fit = Math.min(1,(width*.95-3*gap)/total);
+    let x = (width-total*fit-3*gap)/2;
+    return heights.map((h,i)=>{
+      const height = h*fit;
+      const offset = Math.max(room*.03,(room-height)/2);
+      const top = x+height*ratios[i] > nav.left ? Math.max(offset,nav.bottom+gap) : offset;
+      const y = above ? origin + top : room-height-offset;
+      const frame = {x,y,height};
+      x += height*ratios[i]+gap;
+      return frame;
+    });
+  }
+  const start = layout(false), end = layout(true);
+  return stills.map((img,i)=>{
+    img.style.height = end[i].height+"px";
+    return {start:start[i],end:end[i]};
+  });
+}
 function measure() {
   landing.style.setProperty("--intro-height",copy.offsetHeight+"px");
   const style = getComputedStyle(heading);
@@ -442,13 +487,7 @@ function measure() {
   const focusHeight = Math.min(landing.clientHeight*.82,landing.clientWidth*.88*5/4);
   driveScale = focusHeight / Math.max(1,drive.clientHeight);
   driveShift = landing.clientHeight/2 - drive.parentElement.offsetTop - drive.offsetTop - drive.clientHeight/2;
-  // Keep the stagger, but bring the two outer photos fully into view above the logo.
-  const margin = signatureTop * .035;
-  const inset = (signatureTop - roadtrip.clientHeight)/2;
-  photoTravel = stills.map(photo=>{
-    const top = clamp(photo.offsetTop + inset, margin, signatureTop - photo.offsetHeight - margin);
-    return roadtrip.offsetTop + photo.offsetTop - top;
-  });
+  photoFrames = measureRoadTrip(signatureTop);
   cafeOffsets = cafeItems.map(item=>({
     x:landing.clientWidth/2 - item.offsetLeft - item.offsetWidth/2,
     y:signatureTop + heading.offsetHeight*small/2 - item.offsetTop - item.offsetHeight/2
@@ -792,12 +831,16 @@ function compose() {
     const shift = skateEntry*(1-christmasEntry)*skateShift + (christmasCentre+centred)*signatureShift;
     heading.style.transform = `translateY(${rise+shift}px) scale(${small})`;
     roadtrip.style.visibility = photosPhase > 0 && time < roadEnd ? "visible" : "hidden";
-    roadtrip.classList.toggle("rising",roadPhase > 0);
+    const expand = smooth(roadPhase);
     stills.forEach((photo,i)=>{
       const lift = smooth((photosPhase-photoDelays[i])/.82);
       const up = smooth((roadPhase-photoDelays[i]*.6)/.84);
-      photo.style.transform = `translate3d(0,calc(${(1-lift)*55}dvh - ${up*photoTravel[i]}px),0)
-        perspective(1000px) rotateX(${-12*Math.sin((lift+up)*Math.PI)}deg)`;
+      const {start,end} = photoFrames[i];
+      const left = lerp(start.x,end.x,expand);
+      const top = lerp(start.y,end.y,up);
+      const scale = lerp(start.height/end.height,1,expand);
+      photo.style.transform = `translate3d(${left}px,calc(${(1-lift)*100}dvh + ${top}px),0)
+        perspective(1000px) rotateX(${-12*Math.sin((lift+up)*Math.PI)}deg) scale(${scale})`;
     });
     const arrival = smooth((roadPhase-.32)/.68);
     drive.style.visibility = arrival > 0 && time < roadEnd ? "visible" : "hidden";

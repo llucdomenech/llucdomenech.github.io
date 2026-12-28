@@ -244,32 +244,10 @@ body[data-page="works"]{display:none}
 .roadtrip-film{overflow:clip;padding-top:2dvh}
 .roadtrip-film.focused{overflow:visible;z-index:2}
 .roadtrip-film video{object-fit:contain;aspect-ratio:4/5;width:auto;margin-inline:auto}
-.roadtrip{
-  --photo:min(22vw,34dvh);
-  display:grid;grid-template-columns:repeat(4,var(--photo));grid-template-rows:100%;
-  justify-content:center;gap:1vw;
-  /* Let the outer stills run off screen while the inner ones rise behind the text. */
-  --left:calc(50% - var(--photo) - 1vw);
-  --right:calc(100% - var(--left));
-  clip-path:polygon(0 0,100% 0,100% 100dvh,var(--right) 100dvh,var(--right) 100%,
-    var(--left) 100%,var(--left) 100dvh,0 100dvh);
+.roadtrip img{
+  position:absolute;top:0;left:0;width:auto;aspect-ratio:auto 800/1075;
+  transform-origin:top left;
 }
-.roadtrip img{position:relative;object-position:center 32%;height:88%;top:12%}
-.roadtrip img:nth-child(2){object-position:center 15%}
-.roadtrip img:nth-child(3){top:5%}
-.roadtrip img:first-child{top:48%;height:122%}
-.roadtrip img:last-child{top:36%;height:122%}
-@media(max-width:1020px),(max-aspect-ratio:6/5),(min-aspect-ratio:2/1){
-  .roadtrip{--photo:23vw;clip-path:inset(0)}
-  .roadtrip img:first-child{top:30%;height:70%}
-  .roadtrip img:last-child{top:22%;height:75%}
-}
-@media(max-aspect-ratio:3/4){
-  .roadtrip{grid-template-columns:repeat(2,45.5vw);grid-template-rows:repeat(2,45%);gap:2% 3vw;align-content:center}
-  .roadtrip img:nth-child(n){height:100%;top:3%;object-position:center 38%}
-  .roadtrip img:nth-child(even){top:-3%}
-}
-.roadtrip.rising{clip-path:none}
 .feature-frame button{
   pointer-events:auto;
   position:absolute;bottom:0;right:0;width:44px;height:44px;display:grid;place-items:center;
