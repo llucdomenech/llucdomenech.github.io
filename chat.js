@@ -1,7 +1,7 @@
-import {callbackDraft,replyChannel,recapRequest,contextTurns,maxTurns,clean, destinations, emailPattern, phonePattern, businessAnswer, presentAnswer, namedProject, projectMentions, selectionForReply, quickAnswer} from "./chat-guide.js?v=6";
+import {callbackDraft,replyChannel,recapRequest,contextTurns,maxTurns,clean, destinations, emailPattern, phonePattern, businessAnswer, presentAnswer, namedProject, projectMentions, selectionForReply, quickAnswer} from "./chat-guide.js?v=7";
 
 import {transcriptFromLog,contactText} from "./contact-content.js?v=5";
-import {createChatGallery} from "./chat-gallery.js?v=7";
+import {createChatGallery} from "./chat-gallery.js?v=8";
 
 (() => {
   const panel=document.getElementById("chat");

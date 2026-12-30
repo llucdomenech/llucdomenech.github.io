@@ -1,4 +1,4 @@
-import {clean,destinations,gallerySources,projectMentions} from "./chat-guide.js?v=6";
+import {clean,destinations,gallerySources,projectMentions} from "./chat-guide.js?v=7";
 
 const two=n=>String(n).padStart(2,"0");
 const words={
@@ -82,7 +82,8 @@ export function recommendations(library,id,reply,question,selection){
     if(key==="avatars" || key==="mountain"){
       const selected=list.filter(a=>context.includes(clean(a.title)));
       if(selected.length) list=selected.sort((a,b)=>context.indexOf(clean(a.title))-context.indexOf(clean(b.title)));
-      else if(key==="avatars" && context.includes("charito")) list=list.filter(a=>a.title.startsWith("Charito"));
+      else if(key==="avatars" && context.includes("charito")) list=list.filter(a=>a.title==="Carla" || a.title.startsWith("Charito"));
+      else if(key==="avatars" && context.includes("wild")) list=list.filter(a=>a.title.startsWith("Wild "));
       else if(key==="avatars") list=list.filter(a=>["Podcast","Creative","Carla","Host"].includes(a.title));
     }
     if(key==="architecture" && /hotel|guadalpin/.test(context)) list=list.filter(a=>a.title.includes("Hotel"));

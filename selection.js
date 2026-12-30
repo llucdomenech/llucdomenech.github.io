@@ -86,10 +86,10 @@ function buildPortfolio() {
     .map(p=>entry(p.id,p.title,"Avatar",cover(p),[leadAsset(p)]));
   for(const [id,title,file=id] of [
     ["host","Host"],
-    ["charito-01","Charito 01","carla-11-post"],
-    ["charito-02","Charito 02","carla-14-post"],
-    ["carla","Carla","carla-15-post"],
-    ["charito-03","Charito 03","carla-17-post"],
+    ["wild-day-01","Wild 01"],
+    ["wild-day-02","Wild 02"],
+    ["wild-day-03","Wild 03"],
+    ["charito-03","Carla","carla-17-post"],
     ["charito-04","Charito 04","carla-18-post"]
   ]) {
     const path="assets/avatars/"+file;
