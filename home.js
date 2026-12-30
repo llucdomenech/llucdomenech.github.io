@@ -70,7 +70,8 @@ function closingSection(name,assets) {
 }
 const [flight,...villaFilms] = buildings.assets.filter(asset=>asset.type==="video");
 const architecture = closingSection("architecture",[{...flight,poster:buildings.poster}]);
-const spaces = closingSection("spaces",buildings.assets.filter(asset=>asset.type==="image"));
+const buildingPhotos = buildings.assets.filter(asset=>asset.type==="image");
+const spaces = closingSection("spaces",buildingPhotos);
 const villas = closingSection("villas",villaFilms);
 const interview = closingSection("podcast",[{...podcast.film,poster:podcast.poster,label:podcast.title}]);
 const avatars = closingSection("avatars",project("avatar").scenes.map(scene=>({
@@ -82,7 +83,7 @@ for (const panel of galleries) {
   panel.progress = panel.target = 0;
   panel.prints = panel.items.map((card,i)=>({
     card, size:Math.random(), offset:Math.random(), angle:(Math.random()-.5)*5,
-    ratio:panel===spaces ? (i===0 ? 16/9 : 3/2) : [.78,.75,.80,.91,.93,.75,.67,.91,.80,1.35][i] || .8
+    ratio:panel===spaces ? buildingPhotos[i].ratio : [.78,.75,.80,.91,.93,.75,.67,.91,.80,1.35][i] || .8
   }));
 }
 const closing = [architecture,spaces,villas,interview,avatars,lifestyle];

@@ -108,6 +108,20 @@ function buildPortfolio() {
     ["bar","The marble bar at night"],
     ["dusk","Reflections in the pool after dark"]
   ].map(([name,label])=>({type:"image",src:"assets/guadalpin/"+name+".webp",label,ratio:3/2}));
+  const villaStills=[
+    ["alpine-house",861/1152,"Red house on a snowy mountainside"],
+    ["alpine-lounge",861/1152,"Circular fireplace beneath a red spiral staircase"],
+    ["alpine-bedroom",861/1152,"Bedroom overlooking the snow-covered forest"],
+    ["alpine-garage",861/1152,"Garage beneath a red metal façade"],
+    ["alpine-pool",861/1152,"Indoor pool overlooking the ski slopes"],
+    ["fuji-house",894/1120,"Lakeside house at the foot of Mount Fuji"],
+    ["fuji-carport",4/5,"Two classic cars under a timber roof"],
+    ["fuji-lounge",1248/831,"Lakeside living room with a suspended fireplace"],
+    ["fuji-dining",4/5,"Dining table facing Mount Fuji"],
+    ["fuji-tea",3/2,"Tatami room with a low table set for tea"],
+    ["fuji-bath",3/2,"Stone bath overlooking the lake"],
+    ["fuji-lake",895/1120,"Snow on the rooftops above the lake"]
+  ].map(([file,ratio,label])=>({type:"image",src:"assets/architecture/"+file+".webp",label,ratio}));
   const villa=projects.get("villa-033");
   const architecture=entry("architecture","Architecture","Film & stills",hotelCover,[
     hotelFilm,
@@ -115,7 +129,7 @@ function buildPortfolio() {
     ...hotelStills,
     {...leadAsset(villa),ratio:9/8,poster:"assets/opening/villa-comparison.jpg",description:"Blender and final footage side by side"},
     {...villa.media[1],ratio:9/16,poster:"assets/opening/real-estate.jpg",description:"Finished villa walkthrough"},
-    ...photos("real-estate").slice(1)
+    ...villaStills
   ]);
   // Project order in the full index.
   const collection=[

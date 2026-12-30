@@ -53,14 +53,12 @@ function categoryGroups(page) {
       const comparison=rest.findIndex(a=>a.type==="video");
       const [,forestFilm,poster]=media("real-estate");
       const studies=media("architectural-studies");
-      // The terrace and interior also occur in the villa selection.
-      const exterior=studies.filter((a,i)=>a.type==="image" && i!==1 && i!==6);
       return [
         group("cinema",[{...flight,poster:architecture.poster}]),
         group("spaces",rest.slice(0,comparison)),
         group("comparison",rest.slice(comparison,comparison+2),"","comparison"),
         group("cinema",[{...forestFilm,poster:poster.src,ratio:16/9,description:"Forest villa fly-through"}]),
-        group("spaces",[poster,...rest.slice(comparison+2),...exterior,
+        group("spaces",[...rest.slice(comparison+2),
           {...studies[9],poster:studies[7].src,ratio:9/16,description:"Forest villa detail"}])
       ];
     }
